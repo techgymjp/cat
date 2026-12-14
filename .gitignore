@@ -4,3 +4,5 @@ sim_result.json
 node_modules/
 www/
 .DS_Store
+# ストア画像づくりの途中のゲーム画面
+tools/.store-raw/
