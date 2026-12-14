@@ -190,10 +190,11 @@ const L = {
 
 // 言語ごとのフォント（Noto 系）。HTML の lang でも字形を選ばせる
 const FONT = {
-  'ja-JP': '"Noto Sans CJK JP"', 'ko-KR': '"Noto Sans CJK KR"', 'zh-TW': '"Noto Sans CJK TC"',
-  th: '"Noto Sans Thai","Noto Sans"', ar: '"Noto Sans Arabic","Noto Sans"',
+  'ja-JP': "'Noto Sans CJK JP'", 'ko-KR': "'Noto Sans CJK KR'", 'zh-TW': "'Noto Sans CJK TC'",
+  th: "'Noto Sans Thai','Noto Sans'", ar: "'Noto Sans Arabic','Noto Sans'",
 };
-const fontOf = (loc) => (FONT[loc] || '"Noto Sans"') + ',"Noto Sans CJK JP",sans-serif';
+// style 属性は " で囲むので、フォント名は ' で囲む
+const fontOf = (loc) => (FONT[loc] || "'Noto Sans'") + ",'Noto Sans CJK JP',sans-serif";
 const htmlLang = (loc) => loc.split('-')[0] === 'zh' ? 'zh-Hant' : loc;
 
 const BAND = 112;   // 説明の帯の高さ（CSS px。画像では 3 倍）。ゲームの HUD はこの下にずらして撮る
@@ -204,6 +205,9 @@ async function hudDown(p) {
     const hud = document.getElementById('hud'); if (hud) hud.style.top = band + 'px';
     const combo = document.getElementById('combo'); if (combo) combo.style.top = (band + 58) + 'px';
     const lb = document.getElementById('langBtn'); if (lb) lb.style.visibility = 'hidden';
+    // Web 版だけの Google Play へのリンクはアプリにないので写さない
+    for (const id of ['playLink']) { const e = document.getElementById(id); if (e) e.style.display = 'none'; }
+    document.querySelectorAll('.play-tm').forEach(e => { e.style.display = 'none'; });
   }, BAND);
 }
 
@@ -352,8 +356,10 @@ async function compose(b) {
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
   if (!process.argv.includes('--compose')) {
     fs.mkdirSync(RAW, { recursive: true });
-    for (const lang of ['ja', 'en']) await captureGame(b, lang);
-    await captureFeature(b);
+    // --only=en などで撮り直す言語を絞れる（写りが悪いときの撮り直し用）
+    const only = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7);
+    for (const lang of ['ja', 'en']) if (!only || only === lang) await captureGame(b, lang);
+    if (!only) await captureFeature(b);
   }
   await compose(b);
   await b.close();
