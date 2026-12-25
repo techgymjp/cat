@@ -321,27 +321,31 @@ function gameOver() {
 }
 
 // ---------- 結果のシェア ----------
-const SHARE_URL = 'https://techgym.jp/column/claude-code-game-cat/';
+// 共有する URL は Web 版（GitHub Pages）。英語で遊んでいる人には英語で開くリンクにする
+const SHARE_URL = 'https://techgymjp.github.io/cat/';
+const shareUrl = () => SHARE_URL + (lang === 'en' ? '?lang=en' : '');
 function setupShare(place, n, sc, combo, revives = 0) {
   const text = t().shareText(place, n, sc, combo, revives);
-  const tags = t().hashtags;
+  const tagList = [t().hashtags, 'techgym'];            // どの言語でも #techgym を付ける
+  const tags = tagList.map(x => '#' + x).join(' ');
+  const url = shareUrl();
   const enc = encodeURIComponent;
-  $('shareX').href = `https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(SHARE_URL)}&hashtags=${enc(tags)}`;
-  $('shareLine').href = `https://social-plugins.line.me/lineit/share?url=${enc(SHARE_URL)}&text=${enc(text)}`;
-  $('shareFb').href = `https://www.facebook.com/sharer/sharer.php?u=${enc(SHARE_URL)}`;
+  $('shareX').href = `https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(url)}&hashtags=${enc(tagList.join(','))}`;
+  $('shareLine').href = `https://social-plugins.line.me/lineit/share?url=${enc(url)}&text=${enc(`${text} ${tags}`)}`;
+  $('shareFb').href = `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`;
   const nativeBtn = $('shareNative');
   // アプリでは Android の共有メニュー（@capacitor/share）、Web ではブラウザの共有メニューが使えるときだけ出す
   const nativeShare = plugin('Share');
   nativeBtn.hidden = !nativeShare && !navigator.share;
   nativeBtn.onclick = () => {
-    const data = { title: t().title, text: `${text} #${tags}`, url: SHARE_URL };
+    const data = { title: t().title, text: `${text} ${tags}`, url };
     if (nativeShare) nativeShare.share({ ...data, dialogTitle: t().shareDialog }).catch(() => {});
     else navigator.share(data).catch(() => {});
   };
   const copyBtn = $('shareCopy');
   copyBtn.textContent = t().copyLink;
   copyBtn.onclick = async () => {
-    const all = `${text} #${tags} ${SHARE_URL}`;
+    const all = `${text} ${tags} ${url}`;
     try { await navigator.clipboard.writeText(all); }
     catch { const ta = document.createElement('textarea'); ta.value = all; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch {} ta.remove(); }
     copyBtn.textContent = t().copied;
