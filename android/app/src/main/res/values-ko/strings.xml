@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- 韓国語の端末でのアプリ名（Google Play の掲載名にそろえる） -->
+    <string name="app_name">고양이 볼</string>
+    <string name="title_activity_main">고양이 볼</string>
+</resources>

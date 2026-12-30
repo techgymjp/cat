@@ -204,7 +204,7 @@ async function hudDown(p) {
   await p.evaluate((band) => {
     const hud = document.getElementById('hud'); if (hud) hud.style.top = band + 'px';
     const combo = document.getElementById('combo'); if (combo) combo.style.top = (band + 58) + 'px';
-    const lb = document.getElementById('langBtn'); if (lb) lb.style.visibility = 'hidden';
+    const lb = document.getElementById('langSel'); if (lb) lb.style.visibility = 'hidden';
     // Web 版だけの Google Play へのリンクはアプリにないので写さない
     for (const id of ['playLink']) { const e = document.getElementById(id); if (e) e.style.display = 'none'; }
     document.querySelectorAll('.play-tm').forEach(e => { e.style.display = 'none'; });

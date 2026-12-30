@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neko Ball — Spielanleitung</title>
+<style>
+  :root {
+    --bg: #f6efe3; --card: #fffaf2; --ink: #3b2a1e; --sub: #7a6553; --accent: #e0812f; --accent-dark: #b5651d;
+    --ok: #2f8a4a; --ng: #c2412d; --line: #ead9c2; --spark: #f5c542;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Yu Gothic", sans-serif; line-height: 1.8; }
+  header { text-align: center; padding: 40px 16px 24px; background: linear-gradient(#3b2a1e, #5a3e2b); color: #fff; }
+  header h1 { margin: 0; font-size: clamp(40px, 10vw, 72px); color: #ffcf6e; text-shadow: 0 4px 0 var(--accent-dark), 0 8px 16px rgba(0,0,0,.4); letter-spacing: .05em; }
+  header p { margin: 8px 0 20px; opacity: .9; }
+  .play { display: inline-block; font-size: 20px; font-weight: bold; padding: 12px 36px; border-radius: 999px; background: #ff9f43; color: #fff; text-decoration: none; box-shadow: 0 5px 0 var(--accent-dark); }
+  .play:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--accent-dark); }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--line); font-size: 14px; position: sticky; top: 0; z-index: 2; }
+  nav a { color: var(--accent-dark); text-decoration: none; }
+  main { max-width: 860px; margin: 0 auto; padding: 8px 16px 60px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin: 22px 0; }
+  h2 { margin: 0 0 10px; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+  h2 .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 17px; }
+  h3 { margin: 18px 0 6px; font-size: 17px; }
+  p { margin: 6px 0; }
+  img.shot { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; margin: 10px 0; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .box { border-radius: 12px; padding: 12px 14px; border: 2px solid var(--line); background: #fff; }
+  .box.ok { border-color: #9fd3ad; background: #f1faf3; }
+  .box.ng { border-color: #efb2a6; background: #fdf2ef; }
+  .box h3 { margin-top: 0; }
+  .ok-t { color: var(--ok); } .ng-t { color: var(--ng); }
+  ul { margin: 6px 0; padding-left: 1.3em; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3e6d3; width: 30%; }
+  kbd { display: inline-block; padding: 0 7px; border: 1px solid #cdb79c; border-bottom-width: 3px; border-radius: 6px; background: #fff; font-family: inherit; font-size: 14px; }
+  .scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .scenes figure { margin: 0; }
+  .scenes img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  .scenes figcaption { font-size: 14px; text-align: center; margin-top: 4px; }
+  .order { font-weight: bold; color: var(--accent-dark); }
+  .rooms { columns: 2 260px; column-gap: 24px; font-size: 14px; }
+  .rooms li { break-inside: avoid; margin-bottom: 4px; }
+  .tip { background: #fff4d6; border-left: 5px solid var(--spark); padding: 8px 12px; border-radius: 8px; margin: 10px 0; }
+  .gimmicks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .gimmicks .box img { width: 100%; border-radius: 8px; display: block; margin-bottom: 8px; }
+  footer { text-align: center; padding: 10px 16px 40px; color: var(--sub); font-size: 13px; }
+  /* ゲームの中で重ねて開いたとき（?embed=1）は、ページ内の「ゲームで遊ぶ」を出さない（上のバーにプレイ・もどるがある） */
+  .embed .play { display: none; }
+  .embed header { padding-top: 20px; }
+  nav .langs { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; font-size: 13px; }
+  /* スマホの細い画面で表がはみ出さないように */
+  @media (max-width: 480px) { th, td { padding: 6px 4px; font-size: 13px; overflow-wrap: anywhere; } }
+</style>
+<script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');</script>
+</head>
+<body>
+<header>
+  <h1>Neko Ball</h1>
+  <p>Spielanleitung</p>
+  <a class="play" href="index.html?lang=de">Jetzt spielen ▶</a>
+</header>
+<nav>
+  <a href="#goal">Ziel</a><a href="#control">Steuerung</a><a href="#forms">Zwei Formen</a><a href="#break">Zerdeppern</a><a href="#out">Aus!</a><a href="#ride">Klettern</a><a href="#door">Katzenklappen</a><a href="#scenes">Zimmer</a><a href="#gimmick">Überraschungen</a><a href="#score">Punkte</a><!--LANGS--><span class="langs"><a href="howto.html" lang="ja" class="lang">日本語</a><a href="howto-en.html" lang="en" class="lang">English</a><a href="howto-ko.html" lang="ko" class="lang">한국어</a><a href="howto-zh-TW.html" lang="zh-Hant" class="lang">繁體中文</a><a href="howto-es.html" lang="es" class="lang">Español</a><a href="howto-fr.html" lang="fr" class="lang">Français</a><a href="howto-it.html" lang="it" class="lang">Italiano</a><a href="howto-pt.html" lang="pt" class="lang">Português</a><a href="howto-id.html" lang="id" class="lang">Bahasa Indonesia</a><a href="howto-vi.html" lang="vi" class="lang">Tiếng Việt</a><a href="howto-th.html" lang="th" class="lang">ไทย</a><a href="howto-tr.html" lang="tr" class="lang">Türkçe</a><a href="howto-ru.html" lang="ru" class="lang">Русский</a><a href="howto-ar.html" lang="ar" class="lang">العربية</a></span><script>if(document.documentElement.classList.contains('embed'))document.querySelectorAll('nav a.lang').forEach(a=>a.href+='?embed=1')</script><!--/LANGS-->
+</nav>
+<main>
+
+<section id="goal">
+  <h2><span class="num">1</span>Ziel</h2>
+  <p>Eine zur Kugel eingerollte Katze rollt <b>von der Haustür aus immer tiefer ins Haus</b>.</p>
+  <p>Weiche Möbeln und Tieren aus, <b>zerdeppere funkelnde Dinge ✨ hintereinander</b> für Combo-Punkte und finde heraus, <b>wie viele Zimmer du schaffst</b>!</p>
+  <p>Die Katze rollt von allein vorwärts. Je weiter du kommst, desto schneller wird sie – und die Musik auch.</p>
+</section>
+
+<section id="control">
+  <h2><span class="num">2</span>Steuerung</h2>
+  <table>
+    <tr><th></th><th>Computer</th><th>Handy / Tablet</th></tr>
+    <tr><th>Links / rechts</th><td><kbd>←</kbd> <kbd>→</kbd> oder <kbd>A</kbd> <kbd>D</kbd><br>Mit der Maus nach links oder rechts ziehen</td><td>Auf dem Bildschirm nach links oder rechts ziehen</td></tr>
+    <tr><th>Springen</th><td><kbd>Leertaste</kbd> / <kbd>↑</kbd> / Klick</td><td>Auf den Bildschirm tippen</td></tr>
+    <tr><th>Musik an / aus</th><td colspan="2">Der 🔊-Knopf oben rechts</td></tr>
+  </table>
+  <p>Beim Springen macht die Katze „Miau!“.</p>
+</section>
+
+<section id="forms">
+  <h2><span class="num">3</span>Die zwei Formen der Katze</h2>
+  <img class="shot" src="img/cats.jpg" alt="Die Katze (links) und die eingerollte Kugel (rechts)" onerror="this.remove()">
+  <div class="cols">
+    <div class="box">
+      <h3>🟠 Kugel (auf dem Boden)</h3>
+      <p>Meistens ist die Katze zu einer Kugel eingerollt und rollt über den Boden.</p>
+      <p>Nur als Kugel passt sie durch eine Katzenklappe.</p>
+    </div>
+    <div class="box">
+      <h3>🐈 Katze (im Sprung oder auf Möbeln)</h3>
+      <p>Beim Springen streckt sie sich und wird wieder zur Katze.</p>
+      <p>Landet sie auf einem Tisch oder Stuhl, trabt sie oben entlang.</p>
+    </div>
+  </div>
+</section>
+
+<section id="break">
+  <h2><span class="num">4</span>Das darf kaputt ✨</h2>
+  <p>Alles, was <b>funkelt und unten sanft leuchtet</b>, kannst du zerdeppern – als Kugel oder als Katze. <b>20 Punkte pro Stück</b>, mit Combo bis zu 100.</p>
+  <img class="shot" src="img/breakable.jpg" alt="Ein funkelnder Gegenstand, den du zerdeppern kannst" onerror="this.remove()">
+  <div class="cols">
+    <div class="box ok">
+      <h3 class="ok-t">Auf dem Boden</h3>
+      <ul><li>Topfpflanzen und Blumentöpfe</li><li>Ventilatoren</li><li>Saugroboter (fahren nach links und rechts)</li><li>Wäsche (Haufen und Körbe)</li><li>Vasen auf Sockeln, Bauklotztürme, Laternen, Ballkörbe</li></ul>
+    </div>
+    <div class="box ok">
+      <h3 class="ok-t">Auf Tischen und Theken</h3>
+      <ul><li>Vasen und kleine Blumenvasen</li><li>Goldfischgläser</li><li>Sparschweine</li><li>Kleine Topfpflanzen</li><li>Teller, Teeschalen, Teekannen, Becher, Gläser, Flaschen, Figuren</li></ul>
+    </div>
+  </div>
+  <p class="tip">Um Sachen auf einem Tisch zu zerdeppern, spring auf den Tisch und lauf hinein.</p>
+</section>
+
+<section id="out">
+  <h2><span class="num">5</span>Das bedeutet „Aus!“</h2>
+  <p>Du hast nur ein Leben. Stößt du gegen eins davon, ist das Spiel vorbei.</p>
+  <div class="cols">
+    <div class="box ng">
+      <h3 class="ng-t">Möbel und feste Gegenstände</h3>
+      <ul>
+        <li>Tische, niedrige Tische, Kotatsu, Sofas, Betten, Billard- und Tischtennistische, das Klavier</li>
+        <li>Stühle und Hocker</li>
+        <li>Kartons, Schirmständer, Staubsauger, Servierwagen, Truhen, Kisten</li>
+        <li>Lampen, Kohlebecken, Wandschirme, Globen, Notenständer, Lautsprecher</li>
+      </ul>
+    </div>
+    <div class="box ng">
+      <h3 class="ng-t">Tiere, Bewegliches und Wände</h3>
+      <ul>
+        <li>Der Staubsauger, der durch den Flur rast</li>
+        <li>Die große Katze im japanischen Wohnzimmer</li>
+        <li>Der große Hund im Salon</li>
+        <li>Die Wand um jede Katzenklappe</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ride">
+  <h2><span class="num">6</span>Auf Möbel klettern</h2>
+  <p>Auf Tische, Sofas, Betten, Stühle und ähnliche Möbel <b>kannst du springen</b>. Von der Seite dagegenstoßen heißt „Aus“, aber oben landen ist kein Problem.</p>
+  <p>Ist dein Sprung etwas zu kurz, zieht sich die Katze trotzdem hoch, solange sie die Kante erreicht.</p>
+  <h3>Möbel, die den Weg versperren</h3>
+  <p>Manche Möbel gehen durchs ganze Zimmer, sodass du nicht drumherum kommst. <b>Spring drüber.</b></p>
+  <ul><li>Die Stufe im Eingang</li><li>Ein quer stehendes Bett</li><li>Küchen- und Bartheken</li><li>Ein niedriges Bücherregal, ein quer stehender Tischtennistisch, ein Pflanzkasten aus Ziegeln, eine Wand aus Kisten</li></ul>
+</section>
+
+<section id="door">
+  <h2><span class="num">7</span>Katzenklappen führen ins nächste Zimmer</h2>
+  <img class="shot" src="img/door.jpg" alt="Die Katzenklappe zwischen zwei Zimmern" onerror="this.remove()">
+  <p>Zwischen den Zimmern ist eine Wand, mit einer <b>Katzenklappe</b> unten in einer Tür, einer Schiebewand oder einem geheimen Bücherregal.</p>
+  <ul>
+    <li>Lenk selbst nach links oder rechts, um dich auf die Klappe auszurichten.</li>
+    <li>Roll <b>als Kugel, auf dem Boden</b> hindurch. Bist du noch in der Luft, knallst du gegen die Wand darüber!</li>
+    <li>Verfehlst du die Klappe, triffst du die Wand – Aus.</li>
+  </ul>
+  <p class="tip">Direkt vor und hinter einer Katzenklappe steht nichts im Weg, und die ersten drei Klappen sind breiter. Nimm dir Zeit zum Zielen.</p>
+</section>
+
+<section id="scenes">
+  <h2><span class="num">8</span>Reihenfolge der Zimmer</h2>
+  <p class="order">Eingang → Flur → Japanisches Wohnzimmer → Veranda → Tatamizimmer → Schlafzimmer → Kinderzimmer → Arbeitszimmer → Geheimes Hobbyzimmer → Küche → Hausbar → Karaokeraum → Billardzimmer → Tischtennisraum → Kaminzimmer → Salon → Musikzimmer → Wintergarten → Dachboden → Aquariumzimmer</p>
+  <p>Nach dem Aquariumzimmer (Raum 20) beginnt Runde 2 im Flur. Insgesamt gibt es 20 Zimmer.</p>
+  <ul class="rooms">
+    <li><b>Veranda</b>: Glastüren zum Garten. Zerdeppere die Bonsais und Mückenspiralen. Vorsicht vor dem Shogi-Brett.</li>
+    <li><b>Kinderzimmer</b>: bunter Boden und Stockbetten. Zerdeppere die Bauklotztürme. Vorsicht vor Schaukelpferd und Spielzeugkiste.</li>
+    <li><b>Arbeitszimmer</b>: überall Bücherregale. Ein niedriges Regal versperrt den Weg. Vorsicht vor Bücherstapeln.</li>
+    <li><b>Geheimes Hobbyzimmer</b>: Eingang durch ein geheimes Bücherregal im Arbeitszimmer. Zerdeppere die Figuren. Kletter auf die Modelleisenbahn.</li>
+    <li><b>Hausbar</b>: Die Bartheke versperrt den Weg. Zerdeppere Gläser und Flaschen. Vorsicht vor Barhockern.</li>
+    <li><b>Karaokeraum</b>: Discokugel und großer Bildschirm. Zerdeppere Tamburine und Maracas. Vorsicht vor Mikrofonständern und Lautsprechern.</li>
+    <li><b>Billardzimmer</b>: Kletter auf den Billardtisch und zerdeppere die Kugeln darauf. Vorsicht vor den Queue-Ständern.</li>
+    <li><b>Tischtennisraum</b>: Kletter auf die Platte (eine quer stehende versperrt den Weg). Zerdeppere die Ballkörbe.</li>
+    <li><b>Kaminzimmer</b>: Ziegelwände und ein prasselndes Kaminfeuer. Zerdeppere Laternen und Figuren. Vorsicht vor Holzstapeln und Schaukelstühlen.</li>
+    <li><b>Musikzimmer</b>: Kletter auf den Flügel. Zerdeppere die Metronome. Vorsicht vor Notenständern und Cellokästen.</li>
+    <li><b>Wintergarten</b>: ein Raum ganz aus Glas. Zerdeppere Blumentöpfe und Gießkannen. Ein Pflanzkasten aus Ziegeln versperrt den Weg.</li>
+    <li><b>Dachboden</b>: Dachschräge und Balken. Zerdeppere die Laternen. Vorsicht vor alten Truhen, Kisten und dem Schaukelpferd.</li>
+    <li><b>Aquariumzimmer</b> (Raum 20): große Becken voller Fische und blaues Leuchten. Zerdeppere Goldfischgläser, kleine Becken, Fischfutter und Korallen. Lauf über die Beckendeckel. Vorsicht vor den Blasensäulen.</li>
+  </ul>
+  <div class="scenes">
+    <figure><img src="img/scene_genkan.jpg" alt="Eingang" onerror="this.parentNode.remove()"><figcaption>Eingang</figcaption></figure>
+    <figure><img src="img/scene_rouka.jpg" alt="Flur" onerror="this.parentNode.remove()"><figcaption>Flur</figcaption></figure>
+    <figure><img src="img/scene_chanoma.jpg" alt="Japanisches Wohnzimmer" onerror="this.parentNode.remove()"><figcaption>Japanisches Wohnzimmer</figcaption></figure>
+    <figure><img src="img/scene_washitsu.jpg" alt="Tatamizimmer" onerror="this.parentNode.remove()"><figcaption>Tatamizimmer</figcaption></figure>
+    <figure><img src="img/scene_yoshitsu.jpg" alt="Schlafzimmer" onerror="this.parentNode.remove()"><figcaption>Schlafzimmer</figcaption></figure>
+    <figure><img src="img/scene_kitchen.jpg" alt="Küche" onerror="this.parentNode.remove()"><figcaption>Küche</figcaption></figure>
+    <figure><img src="img/scene_oosetsu.jpg" alt="Salon" onerror="this.parentNode.remove()"><figcaption>Salon</figcaption></figure>
+  </div>
+</section>
+
+<section id="gimmick">
+  <h2><span class="num">9</span>Überraschungen in den Zimmern</h2>
+  <div class="gimmicks">
+    <div class="box">
+      <img src="img/gm_vacuum.jpg" alt="Ein Staubsauger, der auf dich zurast" onerror="this.remove()">
+      <h3>Flur: der rasende Staubsauger</h3>
+      <p>Er kommt direkt auf dich zu. In Runde 1 fährt er nur geradeaus, ab Runde 2 folgt er dir auch nach links und rechts. Weich aus oder spring drüber.</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_cat.jpg" alt="Eine große getigerte Katze schläft auf einem Kissen" onerror="this.remove()">
+      <h3>Japanisches Wohnzimmer: die schlafende große Katze</h3>
+      <p>Rollst du als Kugel vorbei, wacht sie fauchend mit gesträubtem Fell auf und wird größer. Springst du leise drüber, schläft sie weiter.</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_puddle.jpg" alt="Ein nasser Boden" onerror="this.remove()">
+      <h3>Küche: der nasse Boden</h3>
+      <p>Rollst du durch verschüttetes Wasser, rutschst du kurz unkontrolliert zur Seite. Pass auf, was dahinter wartet!</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_dog.jpg" alt="Ein großer Hund schläft auf dem Teppich" onerror="this.remove()">
+      <h3>Salon: der schlafende große Hund</h3>
+      <p>Er schläft an einer Seite des Zimmers. Stößt du gegen ihn, bist du raus. Springst du drüber, bellt er „Wuff!“</p>
+    </div>
+  </div>
+</section>
+
+<section id="score">
+  <h2><span class="num">10</span>Punkte</h2>
+  <p><b>Punkte = zurückgelegte Strecke (m) + Punkte für zerdepperte Dinge</b></p>
+  <h3>Combos</h3>
+  <p>Zerdeppere das nächste Ding <b>innerhalb von 2,5 Sekunden</b>, um die Combo zu halten und den Multiplikator zu erhöhen.</p>
+  <table>
+    <tr><th>Combo</th><td>1.</td><td>2.</td><td>3.</td><td>4.</td><td>ab 5.</td></tr>
+    <tr><th>Punkte pro Stück</th><td>20</td><td>40 (×2)</td><td>60 (×3)</td><td>80 (×4)</td><td>100 (×5)</td></tr>
+  </table>
+  <p>Während einer Combo erscheinen oben „3 COMBO! ×3“ und ein Zeitbalken. Ein kleiner Umweg zum Zerdeppern zahlt sich schnell aus.</p>
+  <h3>Wie weit du gekommen bist</h3>
+  <p>Die 🚪 oben links zeigt, in welchem Zimmer du bist. Auf dem Game-Over-Bildschirm steht z. B. „Erreicht: Tatamizimmer (Raum 5)“, und dein weitestes Zimmer wird als Rekord gespeichert (spätere Runden erscheinen als „Runde 2“).</p>
+  <p>Dein Highscore und dein weitestes Zimmer werden in deinem Browser gespeichert.</p>
+  <p>Die Musik ist Offenbachs „Höllen-Galopp“ (der Cancan) – in Japan der Klassiker für Wettläufe beim Schulsportfest.</p>
+</section>
+
+<p style="text-align:center"><a class="play" href="index.html?lang=de">Jetzt spielen ▶</a></p>
+</main>
+<footer>Neko Ball</footer>
+</body>
+</html>

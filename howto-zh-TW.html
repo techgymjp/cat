@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>貓咪球 — 玩法說明</title>
+<style>
+  :root {
+    --bg: #f6efe3; --card: #fffaf2; --ink: #3b2a1e; --sub: #7a6553; --accent: #e0812f; --accent-dark: #b5651d;
+    --ok: #2f8a4a; --ng: #c2412d; --line: #ead9c2; --spark: #f5c542;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "PingFang TC", "Noto Sans TC", "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Yu Gothic", sans-serif; line-height: 1.8; }
+  header { text-align: center; padding: 40px 16px 24px; background: linear-gradient(#3b2a1e, #5a3e2b); color: #fff; }
+  header h1 { margin: 0; font-size: clamp(40px, 10vw, 72px); color: #ffcf6e; text-shadow: 0 4px 0 var(--accent-dark), 0 8px 16px rgba(0,0,0,.4); letter-spacing: .05em; }
+  header p { margin: 8px 0 20px; opacity: .9; }
+  .play { display: inline-block; font-size: 20px; font-weight: bold; padding: 12px 36px; border-radius: 999px; background: #ff9f43; color: #fff; text-decoration: none; box-shadow: 0 5px 0 var(--accent-dark); }
+  .play:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--accent-dark); }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--line); font-size: 14px; position: sticky; top: 0; z-index: 2; }
+  nav a { color: var(--accent-dark); text-decoration: none; }
+  main { max-width: 860px; margin: 0 auto; padding: 8px 16px 60px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin: 22px 0; }
+  h2 { margin: 0 0 10px; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+  h2 .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 17px; }
+  h3 { margin: 18px 0 6px; font-size: 17px; }
+  p { margin: 6px 0; }
+  img.shot { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; margin: 10px 0; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .box { border-radius: 12px; padding: 12px 14px; border: 2px solid var(--line); background: #fff; }
+  .box.ok { border-color: #9fd3ad; background: #f1faf3; }
+  .box.ng { border-color: #efb2a6; background: #fdf2ef; }
+  .box h3 { margin-top: 0; }
+  .ok-t { color: var(--ok); } .ng-t { color: var(--ng); }
+  ul { margin: 6px 0; padding-left: 1.3em; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3e6d3; width: 30%; }
+  kbd { display: inline-block; padding: 0 7px; border: 1px solid #cdb79c; border-bottom-width: 3px; border-radius: 6px; background: #fff; font-family: inherit; font-size: 14px; }
+  .scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .scenes figure { margin: 0; }
+  .scenes img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  .scenes figcaption { font-size: 14px; text-align: center; margin-top: 4px; }
+  .order { font-weight: bold; color: var(--accent-dark); }
+  .rooms { columns: 2 260px; column-gap: 24px; font-size: 14px; }
+  .rooms li { break-inside: avoid; margin-bottom: 4px; }
+  .tip { background: #fff4d6; border-left: 5px solid var(--spark); padding: 8px 12px; border-radius: 8px; margin: 10px 0; }
+  .gimmicks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .gimmicks .box img { width: 100%; border-radius: 8px; display: block; margin-bottom: 8px; }
+  footer { text-align: center; padding: 10px 16px 40px; color: var(--sub); font-size: 13px; }
+  /* ゲームの中で重ねて開いたとき（?embed=1）は、ページ内の「ゲームで遊ぶ」を出さない（上のバーにプレイ・もどるがある） */
+  .embed .play { display: none; }
+  .embed header { padding-top: 20px; }
+  nav .langs { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; font-size: 13px; }
+  /* スマホの細い画面で表がはみ出さないように */
+  @media (max-width: 480px) { th, td { padding: 6px 4px; font-size: 13px; overflow-wrap: anywhere; } }
+</style>
+<script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');</script>
+</head>
+<body>
+<header>
+  <h1>貓咪球</h1>
+  <p>玩法說明</p>
+  <a class="play" href="index.html?lang=zh-TW">開始玩 ▶</a>
+</header>
+<nav>
+  <a href="#goal">目標</a><a href="#control">操作方式</a><a href="#forms">兩種型態</a><a href="#break">可撞碎的東西</a><a href="#out">出局條件</a><a href="#ride">跳上家具</a><a href="#door">貓門</a><a href="#scenes">房間順序</a><a href="#gimmick">房間機關</a><a href="#score">分數</a><!--LANGS--><span class="langs"><a href="howto.html" lang="ja" class="lang">日本語</a><a href="howto-en.html" lang="en" class="lang">English</a><a href="howto-ko.html" lang="ko" class="lang">한국어</a><a href="howto-es.html" lang="es" class="lang">Español</a><a href="howto-fr.html" lang="fr" class="lang">Français</a><a href="howto-de.html" lang="de" class="lang">Deutsch</a><a href="howto-it.html" lang="it" class="lang">Italiano</a><a href="howto-pt.html" lang="pt" class="lang">Português</a><a href="howto-id.html" lang="id" class="lang">Bahasa Indonesia</a><a href="howto-vi.html" lang="vi" class="lang">Tiếng Việt</a><a href="howto-th.html" lang="th" class="lang">ไทย</a><a href="howto-tr.html" lang="tr" class="lang">Türkçe</a><a href="howto-ru.html" lang="ru" class="lang">Русский</a><a href="howto-ar.html" lang="ar" class="lang">العربية</a></span><script>if(document.documentElement.classList.contains('embed'))document.querySelectorAll('nav a.lang').forEach(a=>a.href+='?embed=1')</script><!--/LANGS-->
+</nav>
+<main>
+
+<section id="goal">
+  <h2><span class="num">1</span>目標</h2>
+  <p>縮成一團的貓咪，<b>從玄關一路往家裡深處</b>滾過去。</p>
+  <p>閃過家具和動物，<b>連續撞碎閃閃發亮的東西 ✨</b> 累積連擊分數，挑戰<b>能抵達第幾個房間</b>！</p>
+  <p>貓咪會自動往前滾。走得越遠速度越快，音樂也會跟著加快喔。</p>
+</section>
+
+<section id="control">
+  <h2><span class="num">2</span>操作方式</h2>
+  <table>
+    <tr><th></th><th>電腦</th><th>手機／平板</th></tr>
+    <tr><th>左右移動</th><td><kbd>←</kbd> <kbd>→</kbd> 或 <kbd>A</kbd> <kbd>D</kbd><br>用滑鼠左右拖曳</td><td>在畫面上左右拖曳</td></tr>
+    <tr><th>跳躍</th><td><kbd>Space</kbd> / <kbd>↑</kbd> / 點擊</td><td>點一下畫面</td></tr>
+    <tr><th>音樂開／關</th><td colspan="2">右上角的 🔊 按鈕</td></tr>
+  </table>
+  <p>跳起來的時候，貓咪會「喵！」一聲。</p>
+</section>
+
+<section id="forms">
+  <h2><span class="num">3</span>貓咪的兩種型態</h2>
+  <img class="shot" src="img/cats.jpg" alt="貓咪型態（左）與縮成一團的球型態（右）" onerror="this.remove()">
+  <div class="cols">
+    <div class="box">
+      <h3>🟠 球（在地板上）</h3>
+      <p>平常會縮成一顆球，在地板上滾動。</p>
+      <p>只有球的型態才能鑽過貓門。</p>
+    </div>
+    <div class="box">
+      <h3>🐈 貓咪（跳躍中或在家具上）</h3>
+      <p>一跳起來，貓咪就會伸展身體，變回貓的樣子。</p>
+      <p>落在桌子或椅子上時，會在上面輕快地走。</p>
+    </div>
+  </div>
+</section>
+
+<section id="break">
+  <h2><span class="num">4</span>可以撞碎的東西 ✨</h2>
+  <p><b>閃閃發亮、底部有柔和光暈的東西</b>，不管是球還是貓咪型態都能撞碎。<b>每個 20 分</b>，接上連擊最高 100 分。</p>
+  <img class="shot" src="img/breakable.jpg" alt="可以撞碎的發亮物品" onerror="this.remove()">
+  <div class="cols">
+    <div class="box ok">
+      <h3 class="ok-t">地板上的東西</h3>
+      <ul><li>觀葉植物、花盆</li><li>電風扇</li><li>掃地機器人（會左右移動）</li><li>待洗衣物（衣服堆、洗衣籃）</li><li>台座上的花瓶、積木塔、燈籠、球籃</li></ul>
+    </div>
+    <div class="box ok">
+      <h3 class="ok-t">桌上和檯面上的東西</h3>
+      <ul><li>花瓶、小花瓶</li><li>金魚缸</li><li>小豬撲滿</li><li>小盆栽</li><li>盤子、茶杯、茶壺、馬克杯、玻璃杯、瓶子、公仔</li></ul>
+    </div>
+  </div>
+  <p class="tip">桌上的東西，要先跳上桌子，再走過去撞碎。</p>
+</section>
+
+<section id="out">
+  <h2><span class="num">5</span>撞到就出局</h2>
+  <p>只有一條命。撞到下面這些東西就遊戲結束。</p>
+  <div class="cols">
+    <div class="box ng">
+      <h3 class="ng-t">家具和固定物品</h3>
+      <ul>
+        <li>桌子、矮桌、暖桌、沙發、床、撞球桌、桌球桌、鋼琴</li>
+        <li>椅子、凳子</li>
+        <li>紙箱、傘架、吸塵器、推車、行李箱、木箱</li>
+        <li>立燈、火盆、屏風、地球儀、譜架、喇叭</li>
+      </ul>
+    </div>
+    <div class="box ng">
+      <h3 class="ng-t">動物、會動的東西和牆壁</h3>
+      <ul>
+        <li>在走廊衝過來的吸塵器</li>
+        <li>和式客廳的貓咪前輩</li>
+        <li>會客室的大狗</li>
+        <li>貓門周圍的牆壁</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ride">
+  <h2><span class="num">6</span>跳上家具</h2>
+  <p>桌子、沙發、床、椅子等家具<b>都可以跳上去</b>。從側面撞到會出局，但從上面落下就沒問題。</p>
+  <p>就算跳得差一點，只要碰到邊緣，貓咪就會自己爬上去。</p>
+  <h3>擋路的家具</h3>
+  <p>有些家具橫跨整個房間，沒辦法繞過去。<b>跳過去吧。</b></p>
+  <ul><li>玄關的高台階</li><li>橫放的床</li><li>廚房流理台、吧檯</li><li>矮書櫃、橫放的桌球桌、紅磚花台、堆起來的木箱牆</li></ul>
+</section>
+
+<section id="door">
+  <h2><span class="num">7</span>鑽過貓門進入下一個房間</h2>
+  <img class="shot" src="img/door.jpg" alt="房間之間的貓門" onerror="this.remove()">
+  <p>房間和房間之間有一道牆，門、紙拉門或秘密書櫃的下方有一扇<b>貓門</b>。</p>
+  <ul>
+    <li>自己左右移動，對準貓門的位置。</li>
+    <li>要<b>維持球的型態、貼著地板</b>滾過去。還在空中的話，會撞上貓門上方的牆！</li>
+    <li>沒對準貓門就會撞牆出局。</li>
+  </ul>
+  <p class="tip">貓門的前後都沒有障礙物，而且前三扇貓門比較寬。慢慢對準就好。</p>
+</section>
+
+<section id="scenes">
+  <h2><span class="num">8</span>房間順序</h2>
+  <p class="order">玄關 → 走廊 → 和式客廳 → 簷廊 → 和室 → 臥室 → 兒童房 → 書房 → 秘密嗜好室 → 廚房 → 家庭吧檯 → 卡拉OK室 → 撞球室 → 桌球室 → 紅磚壁爐室 → 會客室 → 音樂室 → 室內花園 → 閣樓 → 水族箱房</p>
+  <p>水族箱房（第 20 間）之後，會從走廊開始第 2 圈。房間一共有 20 間。</p>
+  <ul class="rooms">
+    <li><b>簷廊</b>：面向庭院的玻璃門。撞碎盆栽和蚊香。小心將棋盤。</li>
+    <li><b>兒童房</b>：色彩繽紛的地板和雙層床。撞碎積木塔。小心搖搖馬和玩具箱。</li>
+    <li><b>書房</b>：到處都是書櫃。矮書櫃擋住去路。小心成堆的書。</li>
+    <li><b>秘密嗜好室</b>：從書房的秘密書櫃門進入。撞碎公仔。可以跳上鐵道模型。</li>
+    <li><b>家庭吧檯</b>：吧檯擋住去路。撞碎玻璃杯和酒瓶。小心吧檯椅。</li>
+    <li><b>卡拉OK室</b>：鏡面球和大螢幕。撞碎鈴鼓和沙鈴。小心麥克風架和喇叭。</li>
+    <li><b>撞球室</b>：跳上撞球桌，撞碎上面的球。小心球桿架。</li>
+    <li><b>桌球室</b>：可以跳上桌球桌（橫放的會擋路）。撞碎球籃。</li>
+    <li><b>紅磚壁爐室</b>：紅磚牆和熊熊燃燒的壁爐。撞碎燈籠和擺飾。小心柴堆和搖椅。</li>
+    <li><b>音樂室</b>：可以跳上平台鋼琴。撞碎節拍器。小心譜架和大提琴盒。</li>
+    <li><b>室內花園</b>：玻璃日光室。撞碎花盆和澆水壺。紅磚花台擋住去路。</li>
+    <li><b>閣樓</b>：傾斜的屋頂和橫梁。撞碎燈籠。小心舊行李箱、木箱和搖搖馬。</li>
+    <li><b>水族箱房</b>（第 20 間）：魚兒悠游的大水族箱和藍色光芒。撞碎金魚缸、小魚缸、魚飼料和珊瑚。可以走在水族箱的蓋子上。小心氣泡柱。</li>
+  </ul>
+  <div class="scenes">
+    <figure><img src="img/scene_genkan.jpg" alt="玄關" onerror="this.parentNode.remove()"><figcaption>玄關</figcaption></figure>
+    <figure><img src="img/scene_rouka.jpg" alt="走廊" onerror="this.parentNode.remove()"><figcaption>走廊</figcaption></figure>
+    <figure><img src="img/scene_chanoma.jpg" alt="和式客廳" onerror="this.parentNode.remove()"><figcaption>和式客廳</figcaption></figure>
+    <figure><img src="img/scene_washitsu.jpg" alt="和室" onerror="this.parentNode.remove()"><figcaption>和室</figcaption></figure>
+    <figure><img src="img/scene_yoshitsu.jpg" alt="臥室" onerror="this.parentNode.remove()"><figcaption>臥室</figcaption></figure>
+    <figure><img src="img/scene_kitchen.jpg" alt="廚房" onerror="this.parentNode.remove()"><figcaption>廚房</figcaption></figure>
+    <figure><img src="img/scene_oosetsu.jpg" alt="會客室" onerror="this.parentNode.remove()"><figcaption>會客室</figcaption></figure>
+  </div>
+</section>
+
+<section id="gimmick">
+  <h2><span class="num">9</span>房間機關</h2>
+  <div class="gimmicks">
+    <div class="box">
+      <img src="img/gm_vacuum.jpg" alt="衝過來的吸塵器" onerror="this.remove()">
+      <h3>走廊：衝過來的吸塵器</h3>
+      <p>會從正面直直衝過來。第 1 圈只會直線前進，第 2 圈開始還會左右追著你跑。閃開或跳過去吧。</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_cat.jpg" alt="在坐墊上睡覺的大虎斑貓" onerror="this.remove()">
+      <h3>和式客廳：睡覺中的貓咪前輩</h3>
+      <p>用球的型態從旁邊滾過，牠會「哈～」地炸毛醒來，身體還會變大。用跳的輕輕越過，牠就會繼續睡。</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_puddle.jpg" alt="濕答答的地板" onerror="this.remove()">
+      <h3>廚房：濕滑的地板</h3>
+      <p>滾過灑出來的水，會往旁邊滑，短時間內無法操控。小心滑過去的地方有什麼！</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_dog.jpg" alt="在地毯上睡覺的大狗" onerror="this.remove()">
+      <h3>會客室：睡覺中的大狗</h3>
+      <p>橫躺在房間的一側睡覺。撞到就出局。跳過去的話，牠會「汪！」一聲。</p>
+    </div>
+  </div>
+</section>
+
+<section id="score">
+  <h2><span class="num">10</span>分數</h2>
+  <p><b>分數 = 前進距離（公尺）＋ 撞碎物品的分數</b></p>
+  <h3>連擊</h3>
+  <p>在 <b>2.5 秒內</b>撞碎下一個東西，就能延續連擊並提高倍率。</p>
+  <table>
+    <tr><th>連擊</th><td>第 1 個</td><td>第 2 個</td><td>第 3 個</td><td>第 4 個</td><td>第 5 個以後</td></tr>
+    <tr><th>每個分數</th><td>20</td><td>40（×2）</td><td>60（×3）</td><td>80（×4）</td><td>100（×5）</td></tr>
+  </table>
+  <p>連擊中，畫面上方會出現「3 連擊！×3」和計時條。特地繞過去撞碎東西，分數會快速增加。</p>
+  <h3>到達紀錄</h3>
+  <p>左上角的 🚪 會顯示目前所在的房間。遊戲結束畫面會顯示像「到達：和室（第 5 間）」這樣的訊息，最遠到達的房間會被記錄下來（第 2 圈以後會顯示「第 2 圈」）。</p>
+  <p>最高分和最遠紀錄會儲存在瀏覽器中。</p>
+  <p>背景音樂是奧芬巴哈的《天堂與地獄》中的〈地獄加洛普舞曲〉（康康舞曲），也是日本學校運動會賽跑時的經典配樂。</p>
+</section>
+
+<p style="text-align:center"><a class="play" href="index.html?lang=zh-TW">開始玩 ▶</a></p>
+</main>
+<footer>貓咪球</footer>
+</body>
+</html>

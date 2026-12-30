@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neko Ball — Cara Bermain</title>
+<style>
+  :root {
+    --bg: #f6efe3; --card: #fffaf2; --ink: #3b2a1e; --sub: #7a6553; --accent: #e0812f; --accent-dark: #b5651d;
+    --ok: #2f8a4a; --ng: #c2412d; --line: #ead9c2; --spark: #f5c542;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Yu Gothic", sans-serif; line-height: 1.8; }
+  header { text-align: center; padding: 40px 16px 24px; background: linear-gradient(#3b2a1e, #5a3e2b); color: #fff; }
+  header h1 { margin: 0; font-size: clamp(40px, 10vw, 72px); color: #ffcf6e; text-shadow: 0 4px 0 var(--accent-dark), 0 8px 16px rgba(0,0,0,.4); letter-spacing: .05em; }
+  header p { margin: 8px 0 20px; opacity: .9; }
+  .play { display: inline-block; font-size: 20px; font-weight: bold; padding: 12px 36px; border-radius: 999px; background: #ff9f43; color: #fff; text-decoration: none; box-shadow: 0 5px 0 var(--accent-dark); }
+  .play:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--accent-dark); }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--line); font-size: 14px; position: sticky; top: 0; z-index: 2; }
+  nav a { color: var(--accent-dark); text-decoration: none; }
+  main { max-width: 860px; margin: 0 auto; padding: 8px 16px 60px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin: 22px 0; }
+  h2 { margin: 0 0 10px; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+  h2 .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 17px; }
+  h3 { margin: 18px 0 6px; font-size: 17px; }
+  p { margin: 6px 0; }
+  img.shot { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; margin: 10px 0; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .box { border-radius: 12px; padding: 12px 14px; border: 2px solid var(--line); background: #fff; }
+  .box.ok { border-color: #9fd3ad; background: #f1faf3; }
+  .box.ng { border-color: #efb2a6; background: #fdf2ef; }
+  .box h3 { margin-top: 0; }
+  .ok-t { color: var(--ok); } .ng-t { color: var(--ng); }
+  ul { margin: 6px 0; padding-left: 1.3em; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3e6d3; width: 30%; }
+  kbd { display: inline-block; padding: 0 7px; border: 1px solid #cdb79c; border-bottom-width: 3px; border-radius: 6px; background: #fff; font-family: inherit; font-size: 14px; }
+  .scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .scenes figure { margin: 0; }
+  .scenes img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  .scenes figcaption { font-size: 14px; text-align: center; margin-top: 4px; }
+  .order { font-weight: bold; color: var(--accent-dark); }
+  .rooms { columns: 2 260px; column-gap: 24px; font-size: 14px; }
+  .rooms li { break-inside: avoid; margin-bottom: 4px; }
+  .tip { background: #fff4d6; border-left: 5px solid var(--spark); padding: 8px 12px; border-radius: 8px; margin: 10px 0; }
+  .gimmicks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .gimmicks .box img { width: 100%; border-radius: 8px; display: block; margin-bottom: 8px; }
+  footer { text-align: center; padding: 10px 16px 40px; color: var(--sub); font-size: 13px; }
+  /* ゲームの中で重ねて開いたとき（?embed=1）は、ページ内の「ゲームで遊ぶ」を出さない（上のバーにプレイ・もどるがある） */
+  .embed .play { display: none; }
+  .embed header { padding-top: 20px; }
+  nav .langs { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; font-size: 13px; }
+  /* スマホの細い画面で表がはみ出さないように */
+  @media (max-width: 480px) { th, td { padding: 6px 4px; font-size: 13px; overflow-wrap: anywhere; } }
+</style>
+<script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');</script>
+</head>
+<body>
+<header>
+  <h1>Neko Ball</h1>
+  <p>Cara bermain</p>
+  <a class="play" href="index.html?lang=id">Main sekarang ▶</a>
+</header>
+<nav>
+  <a href="#goal">Tujuan</a><a href="#control">Kontrol</a><a href="#forms">Dua wujud</a><a href="#break">Bisa dihancurkan</a><a href="#out">Kalah</a><a href="#ride">Memanjat</a><a href="#door">Pintu kucing</a><a href="#scenes">Ruangan</a><a href="#gimmick">Kejutan</a><a href="#score">Skor</a><!--LANGS--><span class="langs"><a href="howto.html" lang="ja" class="lang">日本語</a><a href="howto-en.html" lang="en" class="lang">English</a><a href="howto-ko.html" lang="ko" class="lang">한국어</a><a href="howto-zh-TW.html" lang="zh-Hant" class="lang">繁體中文</a><a href="howto-es.html" lang="es" class="lang">Español</a><a href="howto-fr.html" lang="fr" class="lang">Français</a><a href="howto-de.html" lang="de" class="lang">Deutsch</a><a href="howto-it.html" lang="it" class="lang">Italiano</a><a href="howto-pt.html" lang="pt" class="lang">Português</a><a href="howto-vi.html" lang="vi" class="lang">Tiếng Việt</a><a href="howto-th.html" lang="th" class="lang">ไทย</a><a href="howto-tr.html" lang="tr" class="lang">Türkçe</a><a href="howto-ru.html" lang="ru" class="lang">Русский</a><a href="howto-ar.html" lang="ar" class="lang">العربية</a></span><script>if(document.documentElement.classList.contains('embed'))document.querySelectorAll('nav a.lang').forEach(a=>a.href+='?embed=1')</script><!--/LANGS-->
+</nav>
+<main>
+
+<section id="goal">
+  <h2><span class="num">1</span>Tujuan</h2>
+  <p>Seekor kucing yang meringkuk jadi bola menggelinding <b>dari pintu depan makin jauh ke dalam rumah</b>.</p>
+  <p>Hindari perabot dan hewan, <b>hancurkan benda berkilau ✨ secara beruntun</b> untuk poin kombo, dan lihat <b>berapa banyak ruangan yang bisa kamu capai</b>!</p>
+  <p>Kucing menggelinding maju sendiri. Makin jauh, makin cepat lajunya — musiknya pun ikut makin cepat.</p>
+</section>
+
+<section id="control">
+  <h2><span class="num">2</span>Kontrol</h2>
+  <table>
+    <tr><th></th><th>Komputer</th><th>Ponsel / tablet</th></tr>
+    <tr><th>Gerak kiri / kanan</th><td><kbd>←</kbd> <kbd>→</kbd> atau <kbd>A</kbd> <kbd>D</kbd><br>Geser mouse ke kiri atau kanan</td><td>Geser layar ke kiri atau kanan</td></tr>
+    <tr><th>Lompat</th><td><kbd>Spasi</kbd> / <kbd>↑</kbd> / Klik</td><td>Ketuk layar</td></tr>
+    <tr><th>Musik nyala / mati</th><td colspan="2">Tombol 🔊 di kanan atas</td></tr>
+  </table>
+  <p>Kucingnya bilang “meong!” setiap kali melompat.</p>
+</section>
+
+<section id="forms">
+  <h2><span class="num">3</span>Dua wujud si kucing</h2>
+  <img class="shot" src="img/cats.jpg" alt="Wujud kucing (kiri) dan wujud bola yang meringkuk (kanan)" onerror="this.remove()">
+  <div class="cols">
+    <div class="box">
+      <h3>🟠 Bola (di lantai)</h3>
+      <p>Hampir sepanjang waktu, kucing meringkuk jadi bola dan menggelinding di lantai.</p>
+      <p>Hanya wujud bola yang bisa menggelinding melewati pintu kucing.</p>
+    </div>
+    <div class="box">
+      <h3>🐈 Kucing (saat melompat atau di atas perabot)</h3>
+      <p>Saat melompat, kucing meregangkan badan dan kembali ke wujud kucing.</p>
+      <p>Kalau mendarat di meja atau kursi, ia akan berjalan di atasnya.</p>
+    </div>
+  </div>
+</section>
+
+<section id="break">
+  <h2><span class="num">4</span>Benda yang bisa dihancurkan ✨</h2>
+  <p>Semua benda yang <b>berkilau dan bercahaya lembut di bagian bawahnya</b> boleh dihancurkan — dalam wujud bola maupun kucing. <b>20 poin per benda</b>, hingga 100 poin dengan kombo.</p>
+  <img class="shot" src="img/breakable.jpg" alt="Benda berkilau yang bisa dihancurkan" onerror="this.remove()">
+  <div class="cols">
+    <div class="box ok">
+      <h3 class="ok-t">Di lantai</h3>
+      <ul><li>Tanaman dalam pot dan pot bunga</li><li>Kipas angin</li><li>Robot penyedot debu (bergerak ke kiri dan kanan)</li><li>Cucian (tumpukan dan keranjang)</li><li>Vas di atas tiang, menara balok, lentera, keranjang bola</li></ul>
+    </div>
+    <div class="box ok">
+      <h3 class="ok-t">Di atas meja dan konter</h3>
+      <ul><li>Vas dan vas kecil</li><li>Akuarium ikan mas</li><li>Celengan</li><li>Tanaman pot kecil</li><li>Piring, cangkir teh, teko, mug, gelas, botol, figur</li></ul>
+    </div>
+  </div>
+  <p class="tip">Untuk menghancurkan benda di atas meja, lompat ke atas meja lalu tabrak benda itu sambil berjalan.</p>
+</section>
+
+<section id="out">
+  <h2><span class="num">5</span>Tabrak ini, kamu kalah</h2>
+  <p>Kamu hanya punya satu nyawa. Menabrak salah satu dari ini, permainan langsung berakhir.</p>
+  <div class="cols">
+    <div class="box ng">
+      <h3 class="ng-t">Perabot dan benda tetap</h3>
+      <ul>
+        <li>Meja, meja pendek, kotatsu, sofa, ranjang, meja biliar dan pingpong, piano</li>
+        <li>Kursi dan bangku</li>
+        <li>Kardus, tempat payung, penyedot debu, troli, peti koper, peti kayu</li>
+        <li>Lampu, anglo, sekat lipat, bola dunia, stand partitur, pengeras suara</li>
+      </ul>
+    </div>
+    <div class="box ng">
+      <h3 class="ng-t">Hewan, benda bergerak, dan dinding</h3>
+      <ul>
+        <li>Penyedot debu yang melaju di lorong</li>
+        <li>Kucing besar di ruang keluarga Jepang</li>
+        <li>Anjing besar di ruang tamu</li>
+        <li>Dinding di sekitar setiap pintu kucing</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ride">
+  <h2><span class="num">6</span>Memanjat perabot</h2>
+  <p>Meja, sofa, ranjang, kursi, dan perabot sejenisnya <b>bisa dilompati dan dinaiki</b>. Menabraknya dari samping berarti kalah, tapi mendarat di atasnya aman.</p>
+  <p>Kalau lompatanmu sedikit kurang tinggi, kucing akan memanjat naik asalkan masih bisa meraih tepinya.</p>
+  <h3>Perabot penghalang</h3>
+  <p>Beberapa perabot membentang selebar ruangan, jadi tidak bisa diputari. <b>Lompati saja.</b></p>
+  <ul><li>Undakan dari pintu masuk</li><li>Ranjang yang diletakkan melintang</li><li>Konter dapur dan bar</li><li>Rak buku rendah, meja pingpong melintang, bak tanaman bata, tumpukan peti</li></ul>
+</section>
+
+<section id="door">
+  <h2><span class="num">7</span>Pintu kucing menuju ruangan berikutnya</h2>
+  <img class="shot" src="img/door.jpg" alt="Pintu kucing di antara dua ruangan" onerror="this.remove()">
+  <p>Di antara ruangan ada dinding, dengan <b>pintu kucing</b> di bagian bawah pintu, pintu geser, atau rak buku rahasia.</p>
+  <ul>
+    <li>Geser sendiri ke kiri atau kanan supaya sejajar dengan pintu kucing.</li>
+    <li>Lewati <b>dalam wujud bola, di lantai</b>. Kalau masih di udara, kamu akan menabrak dinding di atasnya!</li>
+    <li>Meleset dari pintu kucing berarti menabrak dinding — kamu kalah.</li>
+  </ul>
+  <p class="tip">Tepat sebelum dan sesudah pintu kucing tidak ada penghalang, dan tiga pintu kucing pertama lebih lebar. Santai saja saat membidik.</p>
+</section>
+
+<section id="scenes">
+  <h2><span class="num">8</span>Urutan ruangan</h2>
+  <p class="order">Pintu Masuk → Lorong → Ruang Keluarga Jepang → Beranda → Kamar Tatami → Kamar Tidur → Kamar Anak → Ruang Kerja → Ruang Hobi Rahasia → Dapur → Bar Rumah → Ruang Karaoke → Ruang Biliar → Ruang Pingpong → Ruang Perapian Bata → Ruang Tamu → Ruang Musik → Taman Dalam Rumah → Loteng → Ruang Akuarium</p>
+  <p>Setelah Ruang Akuarium (ruang ke-20), putaran 2 dimulai dari Lorong. Total ada 20 ruangan.</p>
+  <ul class="rooms">
+    <li><b>Beranda</b>: pintu kaca menghadap taman. Hancurkan bonsai dan obat nyamuk bakar. Awas papan shogi.</li>
+    <li><b>Kamar Anak</b>: lantai warna-warni dan ranjang susun. Hancurkan menara balok. Awas kuda goyang dan kotak mainan.</li>
+    <li><b>Ruang Kerja</b>: penuh rak buku. Rak buku rendah menghalangi jalan. Awas tumpukan buku.</li>
+    <li><b>Ruang Hobi Rahasia</b>: masuk lewat pintu rak buku tersembunyi di Ruang Kerja. Hancurkan figur-figurnya. Naiki maket kereta api.</li>
+    <li><b>Bar Rumah</b>: konter bar menghalangi jalan. Hancurkan gelas dan botol. Awas kursi bar.</li>
+    <li><b>Ruang Karaoke</b>: bola disko dan layar besar. Hancurkan tamborin dan marakas. Awas stand mikrofon dan pengeras suara.</li>
+    <li><b>Ruang Biliar</b>: naik ke meja biliar dan hancurkan bola di atasnya. Awas rak stik.</li>
+    <li><b>Ruang Pingpong</b>: naik ke meja (yang melintang menghalangi jalan). Hancurkan keranjang bola.</li>
+    <li><b>Ruang Perapian Bata</b>: dinding bata dan perapian yang menyala. Hancurkan lentera dan pajangan. Awas tumpukan kayu bakar dan kursi goyang.</li>
+    <li><b>Ruang Musik</b>: naik ke atas grand piano. Hancurkan metronom. Awas stand partitur dan tas cello.</li>
+    <li><b>Taman Dalam Rumah</b>: ruang kaca yang terang. Hancurkan pot bunga dan penyiram tanaman. Bak tanaman bata menghalangi jalan.</li>
+    <li><b>Loteng</b>: atap miring dan balok kayu. Hancurkan lentera. Awas peti tua, peti kayu, dan kuda goyang.</li>
+    <li><b>Ruang Akuarium</b> (ruang ke-20): akuarium besar berisi ikan yang berenang, bermandikan cahaya biru. Hancurkan akuarium ikan mas, akuarium kecil, pakan ikan, dan karang. Kamu bisa berjalan di atas tutup akuarium. Awas pilar gelembung.</li>
+  </ul>
+  <div class="scenes">
+    <figure><img src="img/scene_genkan.jpg" alt="Pintu Masuk" onerror="this.parentNode.remove()"><figcaption>Pintu Masuk</figcaption></figure>
+    <figure><img src="img/scene_rouka.jpg" alt="Lorong" onerror="this.parentNode.remove()"><figcaption>Lorong</figcaption></figure>
+    <figure><img src="img/scene_chanoma.jpg" alt="Ruang Keluarga Jepang" onerror="this.parentNode.remove()"><figcaption>Ruang Keluarga Jepang</figcaption></figure>
+    <figure><img src="img/scene_washitsu.jpg" alt="Kamar Tatami" onerror="this.parentNode.remove()"><figcaption>Kamar Tatami</figcaption></figure>
+    <figure><img src="img/scene_yoshitsu.jpg" alt="Kamar Tidur" onerror="this.parentNode.remove()"><figcaption>Kamar Tidur</figcaption></figure>
+    <figure><img src="img/scene_kitchen.jpg" alt="Dapur" onerror="this.parentNode.remove()"><figcaption>Dapur</figcaption></figure>
+    <figure><img src="img/scene_oosetsu.jpg" alt="Ruang Tamu" onerror="this.parentNode.remove()"><figcaption>Ruang Tamu</figcaption></figure>
+  </div>
+</section>
+
+<section id="gimmick">
+  <h2><span class="num">9</span>Kejutan di tiap ruangan</h2>
+  <div class="gimmicks">
+    <div class="box">
+      <img src="img/gm_vacuum.jpg" alt="Penyedot debu yang melaju ke arahmu" onerror="this.remove()">
+      <h3>Lorong: penyedot debu yang menyerbu</h3>
+      <p>Ia melaju lurus ke arahmu. Di putaran pertama ia hanya datang lurus; mulai putaran 2 ia juga mengikutimu ke kiri dan kanan. Hindari atau lompati.</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_cat.jpg" alt="Kucing belang besar tidur di atas bantal" onerror="this.remove()">
+      <h3>Ruang Keluarga Jepang: kucing besar yang tidur</h3>
+      <p>Menggelinding lewat di sampingnya dalam wujud bola akan membuatnya bangun, mendesis dengan bulu berdiri, dan membesar. Lompati diam-diam dan ia tetap tidur.</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_puddle.jpg" alt="Lantai yang basah" onerror="this.remove()">
+      <h3>Dapur: lantai basah</h3>
+      <p>Menggelinding melewati air yang tumpah membuatmu tergelincir ke samping dan sesaat tak bisa dikendalikan. Hati-hati dengan apa yang menunggu di depan!</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_dog.jpg" alt="Anjing besar tidur di atas karpet" onerror="this.remove()">
+      <h3>Ruang Tamu: anjing besar yang tidur</h3>
+      <p>Ia tidur di salah satu sisi ruangan. Menabraknya berarti kalah. Lompati dan ia akan menggonggong “Guk!”</p>
+    </div>
+  </div>
+</section>
+
+<section id="score">
+  <h2><span class="num">10</span>Skor</h2>
+  <p><b>Skor = jarak tempuh (m) + poin dari benda yang dihancurkan</b></p>
+  <h3>Kombo</h3>
+  <p>Hancurkan benda berikutnya <b>dalam 2,5 detik</b> untuk menyambung kombo dan menaikkan pengali.</p>
+  <table>
+    <tr><th>Kombo</th><td>Ke-1</td><td>Ke-2</td><td>Ke-3</td><td>Ke-4</td><td>Ke-5 dst.</td></tr>
+    <tr><th>Poin per benda</th><td>20</td><td>40 (×2)</td><td>60 (×3)</td><td>80 (×4)</td><td>100 (×5)</td></tr>
+  </table>
+  <p>Selama kombo, tulisan “3 KOMBO! ×3” dan bar waktu muncul di bagian atas layar. Sengaja berbelok untuk menghancurkan benda bisa menaikkan skor dengan cepat.</p>
+  <h3>Seberapa jauh kamu sampai</h3>
+  <p>Ikon 🚪 di kiri atas menunjukkan ruangan tempatmu berada. Layar game over akan menampilkan misalnya “Sampai di: Kamar Tatami (ruang ke-5)”, dan ruangan terjauhmu disimpan sebagai rekor (putaran berikutnya ditampilkan sebagai “putaran 2”).</p>
+  <p>Skor terbaik dan ruangan terjauhmu disimpan di browser.</p>
+  <p>Musiknya adalah “Galop Infernal” karya Offenbach (lagu can-can) — lagu klasik yang di Jepang biasa mengiringi lomba lari di acara pekan olahraga sekolah.</p>
+</section>
+
+<p style="text-align:center"><a class="play" href="index.html?lang=id">Main sekarang ▶</a></p>
+</main>
+<footer>Neko Ball</footer>
+</body>
+</html>

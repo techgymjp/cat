@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- 中国語（繁体字・香港）の端末でのアプリ名（Google Play の掲載名にそろえる） -->
+    <string name="app_name">貓咪球</string>
+    <string name="title_activity_main">貓咪球</string>
+</resources>

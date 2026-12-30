@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>고양이 볼 — 게임 방법</title>
+<style>
+  :root {
+    --bg: #f6efe3; --card: #fffaf2; --ink: #3b2a1e; --sub: #7a6553; --accent: #e0812f; --accent-dark: #b5651d;
+    --ok: #2f8a4a; --ng: #c2412d; --line: #ead9c2; --spark: #f5c542;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Yu Gothic", sans-serif; line-height: 1.8; }
+  header { text-align: center; padding: 40px 16px 24px; background: linear-gradient(#3b2a1e, #5a3e2b); color: #fff; }
+  header h1 { margin: 0; font-size: clamp(40px, 10vw, 72px); color: #ffcf6e; text-shadow: 0 4px 0 var(--accent-dark), 0 8px 16px rgba(0,0,0,.4); letter-spacing: .05em; }
+  header p { margin: 8px 0 20px; opacity: .9; }
+  .play { display: inline-block; font-size: 20px; font-weight: bold; padding: 12px 36px; border-radius: 999px; background: #ff9f43; color: #fff; text-decoration: none; box-shadow: 0 5px 0 var(--accent-dark); }
+  .play:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--accent-dark); }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--line); font-size: 14px; position: sticky; top: 0; z-index: 2; }
+  nav a { color: var(--accent-dark); text-decoration: none; }
+  main { max-width: 860px; margin: 0 auto; padding: 8px 16px 60px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin: 22px 0; }
+  h2 { margin: 0 0 10px; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+  h2 .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 17px; }
+  h3 { margin: 18px 0 6px; font-size: 17px; }
+  p { margin: 6px 0; }
+  img.shot { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; margin: 10px 0; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .box { border-radius: 12px; padding: 12px 14px; border: 2px solid var(--line); background: #fff; }
+  .box.ok { border-color: #9fd3ad; background: #f1faf3; }
+  .box.ng { border-color: #efb2a6; background: #fdf2ef; }
+  .box h3 { margin-top: 0; }
+  .ok-t { color: var(--ok); } .ng-t { color: var(--ng); }
+  ul { margin: 6px 0; padding-left: 1.3em; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3e6d3; width: 30%; }
+  kbd { display: inline-block; padding: 0 7px; border: 1px solid #cdb79c; border-bottom-width: 3px; border-radius: 6px; background: #fff; font-family: inherit; font-size: 14px; }
+  .scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .scenes figure { margin: 0; }
+  .scenes img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  .scenes figcaption { font-size: 14px; text-align: center; margin-top: 4px; }
+  .order { font-weight: bold; color: var(--accent-dark); }
+  .rooms { columns: 2 260px; column-gap: 24px; font-size: 14px; }
+  .rooms li { break-inside: avoid; margin-bottom: 4px; }
+  .tip { background: #fff4d6; border-left: 5px solid var(--spark); padding: 8px 12px; border-radius: 8px; margin: 10px 0; }
+  .gimmicks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .gimmicks .box img { width: 100%; border-radius: 8px; display: block; margin-bottom: 8px; }
+  footer { text-align: center; padding: 10px 16px 40px; color: var(--sub); font-size: 13px; }
+  /* ゲームの中で重ねて開いたとき（?embed=1）は、ページ内の「ゲームで遊ぶ」を出さない（上のバーにプレイ・もどるがある） */
+  .embed .play { display: none; }
+  .embed header { padding-top: 20px; }
+  nav .langs { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; font-size: 13px; }
+  /* スマホの細い画面で表がはみ出さないように */
+  @media (max-width: 480px) { th, td { padding: 6px 4px; font-size: 13px; overflow-wrap: anywhere; } }
+</style>
+<script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');</script>
+</head>
+<body>
+<header>
+  <h1>고양이 볼</h1>
+  <p>게임 방법</p>
+  <a class="play" href="index.html?lang=ko">게임 하러 가기 ▶</a>
+</header>
+<nav>
+  <a href="#goal">목표</a><a href="#control">조작법</a><a href="#forms">두 가지 모습</a><a href="#break">부술 수 있는 것</a><a href="#out">아웃 조건</a><a href="#ride">올라타기</a><a href="#door">고양이 문</a><a href="#scenes">방 순서</a><a href="#gimmick">방의 장치</a><a href="#score">점수</a><!--LANGS--><span class="langs"><a href="howto.html" lang="ja" class="lang">日本語</a><a href="howto-en.html" lang="en" class="lang">English</a><a href="howto-zh-TW.html" lang="zh-Hant" class="lang">繁體中文</a><a href="howto-es.html" lang="es" class="lang">Español</a><a href="howto-fr.html" lang="fr" class="lang">Français</a><a href="howto-de.html" lang="de" class="lang">Deutsch</a><a href="howto-it.html" lang="it" class="lang">Italiano</a><a href="howto-pt.html" lang="pt" class="lang">Português</a><a href="howto-id.html" lang="id" class="lang">Bahasa Indonesia</a><a href="howto-vi.html" lang="vi" class="lang">Tiếng Việt</a><a href="howto-th.html" lang="th" class="lang">ไทย</a><a href="howto-tr.html" lang="tr" class="lang">Türkçe</a><a href="howto-ru.html" lang="ru" class="lang">Русский</a><a href="howto-ar.html" lang="ar" class="lang">العربية</a></span><script>if(document.documentElement.classList.contains('embed'))document.querySelectorAll('nav a.lang').forEach(a=>a.href+='?embed=1')</script><!--/LANGS-->
+</nav>
+<main>
+
+<section id="goal">
+  <h2><span class="num">1</span>목표</h2>
+  <p>공처럼 몸을 둥글게 만 고양이가 <b>현관에서 출발해 집 안 깊숙이</b> 데굴데굴 굴러갑니다.</p>
+  <p>가구와 동물을 피하고, <b>반짝이는 물건 ✨을 연달아 부숴서</b> 콤보 점수를 모으며, <b>몇 번째 방까지 갈 수 있는지</b> 도전해 보세요!</p>
+  <p>고양이는 저절로 앞으로 굴러갑니다. 멀리 갈수록 속도가 빨라지고, 음악도 점점 빨라져요.</p>
+</section>
+
+<section id="control">
+  <h2><span class="num">2</span>조작법</h2>
+  <table>
+    <tr><th></th><th>컴퓨터</th><th>스마트폰 / 태블릿</th></tr>
+    <tr><th>좌우 이동</th><td><kbd>←</kbd> <kbd>→</kbd> 또는 <kbd>A</kbd> <kbd>D</kbd><br>마우스로 좌우 드래그</td><td>화면을 좌우로 드래그</td></tr>
+    <tr><th>점프</th><td><kbd>Space</kbd> / <kbd>↑</kbd> / 클릭</td><td>화면을 탭</td></tr>
+    <tr><th>음악 켜기 / 끄기</th><td colspan="2">오른쪽 위의 🔊 버튼</td></tr>
+  </table>
+  <p>점프할 때 고양이가 "야옹!" 하고 울어요.</p>
+</section>
+
+<section id="forms">
+  <h2><span class="num">3</span>고양이의 두 가지 모습</h2>
+  <img class="shot" src="img/cats.jpg" alt="고양이 모습(왼쪽)과 몸을 둥글게 만 공 모습(오른쪽)" onerror="this.remove()">
+  <div class="cols">
+    <div class="box">
+      <h3>🟠 공 (바닥 위)</h3>
+      <p>평소에는 몸을 둥글게 말고 바닥을 굴러다녀요.</p>
+      <p>고양이 문은 공 모습일 때만 통과할 수 있어요.</p>
+    </div>
+    <div class="box">
+      <h3>🐈 고양이 (점프 중이나 가구 위)</h3>
+      <p>점프하면 몸을 쭉 펴고 고양이 모습으로 돌아와요.</p>
+      <p>테이블이나 의자 위에 착지하면 그 위를 사뿐사뿐 걸어가요.</p>
+    </div>
+  </div>
+</section>
+
+<section id="break">
+  <h2><span class="num">4</span>부술 수 있는 것 ✨</h2>
+  <p><b>반짝반짝 빛나고 바닥에 은은한 빛이 퍼져 있는 물건</b>은 공 모습이든 고양이 모습이든 부술 수 있어요. <b>하나에 20점</b>, 콤보를 이으면 최대 100점!</p>
+  <img class="shot" src="img/breakable.jpg" alt="부술 수 있는 반짝이는 물건" onerror="this.remove()">
+  <div class="cols">
+    <div class="box ok">
+      <h3 class="ok-t">바닥에 있는 것</h3>
+      <ul><li>관엽식물, 화분</li><li>선풍기</li><li>로봇 청소기 (좌우로 돌아다녀요)</li><li>빨래 (빨래 더미, 빨래 바구니)</li><li>받침대 위의 꽃병, 블록 탑, 랜턴, 공 바구니</li></ul>
+    </div>
+    <div class="box ok">
+      <h3 class="ok-t">테이블이나 카운터 위에 있는 것</h3>
+      <ul><li>꽃병, 작은 꽃병</li><li>어항</li><li>돼지 저금통</li><li>작은 화분</li><li>접시, 찻잔, 찻주전자, 머그컵, 유리잔, 병, 피규어</li></ul>
+    </div>
+  </div>
+  <p class="tip">테이블 위의 물건은 테이블에 뛰어올라 걸어가면서 부수세요.</p>
+</section>
+
+<section id="out">
+  <h2><span class="num">5</span>부딪히면 아웃</h2>
+  <p>목숨은 하나뿐이에요. 아래 것들에 부딪히면 게임 오버!</p>
+  <div class="cols">
+    <div class="box ng">
+      <h3 class="ng-t">가구와 고정된 물건</h3>
+      <ul>
+        <li>테이블, 좌탁, 고타쓰, 소파, 침대, 당구대, 탁구대, 피아노</li>
+        <li>의자, 스툴</li>
+        <li>골판지 상자, 우산꽂이, 청소기, 왜건, 트렁크, 나무 상자</li>
+        <li>스탠드 조명, 화로, 병풍, 지구본, 보면대, 스피커</li>
+      </ul>
+    </div>
+    <div class="box ng">
+      <h3 class="ng-t">동물, 움직이는 것, 벽</h3>
+      <ul>
+        <li>복도에서 돌진해 오는 청소기</li>
+        <li>일본식 거실의 선배 고양이</li>
+        <li>응접실의 커다란 개</li>
+        <li>고양이 문 주변의 벽</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ride">
+  <h2><span class="num">6</span>가구 위에 올라타기</h2>
+  <p>테이블, 소파, 침대, 의자 같은 가구는 <b>점프해서 올라탈 수 있어요</b>. 옆에서 부딪히면 아웃이지만, 위에 착지하면 괜찮아요.</p>
+  <p>점프가 조금 모자라도 가장자리에 닿기만 하면 고양이가 스스로 기어올라요.</p>
+  <h3>길을 막는 가구</h3>
+  <p>방을 가로질러 놓여 있어서 돌아갈 수 없는 가구도 있어요. <b>점프해서 넘어가세요.</b></p>
+  <ul><li>현관의 높은 문턱</li><li>가로로 놓인 침대</li><li>주방 카운터, 바 카운터</li><li>낮은 책장, 가로로 놓인 탁구대, 벽돌 화단, 쌓아 올린 나무 상자</li></ul>
+</section>
+
+<section id="door">
+  <h2><span class="num">7</span>고양이 문을 지나 다음 방으로</h2>
+  <img class="shot" src="img/door.jpg" alt="방과 방 사이의 고양이 문" onerror="this.remove()">
+  <p>방과 방 사이에는 벽이 있고, 문이나 장지문, 비밀 책장 아래쪽에 <b>고양이 문</b>이 있어요.</p>
+  <ul>
+    <li>좌우로 직접 움직여서 고양이 문에 위치를 맞추세요.</li>
+    <li><b>공 모습으로 바닥을 굴러서</b> 통과하세요. 공중에 떠 있으면 위쪽 벽에 쿵!</li>
+    <li>고양이 문을 벗어나면 벽에 부딪혀서 아웃이에요.</li>
+  </ul>
+  <p class="tip">고양이 문 바로 앞과 바로 뒤에는 장애물이 없고, 처음 세 개의 고양이 문은 폭이 넓어요. 차분하게 위치를 맞추세요.</p>
+</section>
+
+<section id="scenes">
+  <h2><span class="num">8</span>방 순서</h2>
+  <p class="order">현관 → 복도 → 일본식 거실 → 툇마루 → 다다미방 → 침실 → 아이 방 → 서재 → 비밀 취미방 → 주방 → 홈 바 → 노래방 → 당구실 → 탁구실 → 벽돌 벽난로 방 → 응접실 → 음악실 → 실내 정원 → 다락방 → 아쿠아리움 방</p>
+  <p>아쿠아리움 방(20번째 방) 다음에는 복도부터 2바퀴째가 시작돼요. 방은 모두 20개예요.</p>
+  <ul class="rooms">
+    <li><b>툇마루</b>: 정원 쪽 유리문이 있는 곳. 분재와 모기향을 부수세요. 장기판을 조심하세요.</li>
+    <li><b>아이 방</b>: 알록달록한 바닥과 2층 침대. 블록 탑을 부수세요. 흔들 목마와 장난감 상자를 조심하세요.</li>
+    <li><b>서재</b>: 온통 책장. 낮은 책장이 길을 막아요. 쌓인 책 더미를 조심하세요.</li>
+    <li><b>비밀 취미방</b>: 서재의 비밀 책장 문을 지나 들어가요. 피규어를 부수세요. 철도 모형 위에 올라탈 수 있어요.</li>
+    <li><b>홈 바</b>: 바 카운터가 길을 막아요. 유리잔과 병을 부수세요. 바 스툴을 조심하세요.</li>
+    <li><b>노래방</b>: 미러볼과 큰 화면. 탬버린과 마라카스를 부수세요. 마이크 스탠드와 스피커를 조심하세요.</li>
+    <li><b>당구실</b>: 당구대에 올라가 그 위의 공을 부수세요. 큐대 스탠드를 조심하세요.</li>
+    <li><b>탁구실</b>: 탁구대에 올라탈 수 있어요(가로로 놓인 탁구대는 길을 막아요). 공 바구니를 부수세요.</li>
+    <li><b>벽돌 벽난로 방</b>: 벽돌 벽과 활활 타는 벽난로. 랜턴과 장식품을 부수세요. 장작더미와 흔들의자를 조심하세요.</li>
+    <li><b>음악실</b>: 그랜드 피아노에 올라탈 수 있어요. 메트로놈을 부수세요. 보면대와 첼로 케이스를 조심하세요.</li>
+    <li><b>실내 정원</b>: 유리로 된 선룸. 화분과 물뿌리개를 부수세요. 벽돌 화단이 길을 막아요.</li>
+    <li><b>다락방</b>: 비스듬한 지붕과 들보. 랜턴을 부수세요. 낡은 트렁크, 나무 상자, 흔들 목마를 조심하세요.</li>
+    <li><b>아쿠아리움 방</b>(20번째 방): 물고기가 헤엄치는 커다란 수조와 푸른 빛. 어항, 작은 수조, 물고기 먹이, 산호를 부수세요. 수조 뚜껑 위를 걸을 수 있어요. 물거품 기둥을 조심하세요.</li>
+  </ul>
+  <div class="scenes">
+    <figure><img src="img/scene_genkan.jpg" alt="현관" onerror="this.parentNode.remove()"><figcaption>현관</figcaption></figure>
+    <figure><img src="img/scene_rouka.jpg" alt="복도" onerror="this.parentNode.remove()"><figcaption>복도</figcaption></figure>
+    <figure><img src="img/scene_chanoma.jpg" alt="일본식 거실" onerror="this.parentNode.remove()"><figcaption>일본식 거실</figcaption></figure>
+    <figure><img src="img/scene_washitsu.jpg" alt="다다미방" onerror="this.parentNode.remove()"><figcaption>다다미방</figcaption></figure>
+    <figure><img src="img/scene_yoshitsu.jpg" alt="침실" onerror="this.parentNode.remove()"><figcaption>침실</figcaption></figure>
+    <figure><img src="img/scene_kitchen.jpg" alt="주방" onerror="this.parentNode.remove()"><figcaption>주방</figcaption></figure>
+    <figure><img src="img/scene_oosetsu.jpg" alt="응접실" onerror="this.parentNode.remove()"><figcaption>응접실</figcaption></figure>
+  </div>
+</section>
+
+<section id="gimmick">
+  <h2><span class="num">9</span>방의 장치</h2>
+  <div class="gimmicks">
+    <div class="box">
+      <img src="img/gm_vacuum.jpg" alt="돌진해 오는 청소기" onerror="this.remove()">
+      <h3>복도: 돌진하는 청소기</h3>
+      <p>정면에서 달려와요. 1바퀴째에는 똑바로만 오지만, 2바퀴째부터는 좌우로도 따라와요. 피하거나 점프로 넘어가세요.</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_cat.jpg" alt="방석 위에서 자고 있는 커다란 줄무늬 고양이" onerror="this.remove()">
+      <h3>일본식 거실: 잠자는 선배 고양이</h3>
+      <p>공 모습으로 옆을 지나가면 "하악!" 하고 털을 세우며 깨어나서 몸이 커져요. 점프로 살짝 넘어가면 계속 자고 있어요.</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_puddle.jpg" alt="물에 젖은 바닥" onerror="this.remove()">
+      <h3>주방: 젖은 바닥</h3>
+      <p>쏟아진 물 위를 지나가면 옆으로 미끄러져서 잠깐 조종할 수 없어요. 미끄러진 곳에 뭐가 있는지 조심하세요!</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_dog.jpg" alt="러그 위에서 자고 있는 커다란 개" onerror="this.remove()">
+      <h3>응접실: 잠자는 커다란 개</h3>
+      <p>방 한쪽에 길게 누워 자고 있어요. 부딪히면 아웃. 점프로 넘어가면 "멍!" 하고 짖어요.</p>
+    </div>
+  </div>
+</section>
+
+<section id="score">
+  <h2><span class="num">10</span>점수</h2>
+  <p><b>점수 = 이동 거리(m) + 부순 물건의 점수</b></p>
+  <h3>콤보</h3>
+  <p><b>2.5초 안에</b> 다음 물건을 부수면 콤보가 이어지고 배율이 올라가요.</p>
+  <table>
+    <tr><th>콤보</th><td>1번째</td><td>2번째</td><td>3번째</td><td>4번째</td><td>5번째 이후</td></tr>
+    <tr><th>개당 점수</th><td>20</td><td>40 (×2)</td><td>60 (×3)</td><td>80 (×4)</td><td>100 (×5)</td></tr>
+  </table>
+  <p>콤보 중에는 화면 위쪽에 "3 COMBO! ×3"과 타이머 막대가 나와요. 일부러 돌아가서라도 부수면 점수가 쑥쑥 올라가요.</p>
+  <h3>도달 기록</h3>
+  <p>왼쪽 위의 🚪에 지금 있는 방이 표시돼요. 게임 오버 화면에는 "도달: 다다미방 (5번째 방)"처럼 나오고, 가장 멀리 간 방이 기록으로 저장돼요(2바퀴째 이후는 "2바퀴째"로 표시).</p>
+  <p>최고 점수와 최고 도달 기록은 브라우저에 저장돼요.</p>
+  <p>배경 음악은 오펜바흐의 「천국과 지옥」 중 '지옥의 갤롭'(캉캉)이에요. 운동회 달리기 하면 떠오르는 바로 그 곡이죠.</p>
+</section>
+
+<p style="text-align:center"><a class="play" href="index.html?lang=ko">게임 하러 가기 ▶</a></p>
+</main>
+<footer>고양이 볼</footer>
+</body>
+</html>

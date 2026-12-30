@@ -3,7 +3,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { SEG_LEN, SEG_COUNT, HALF_W, PLAY_X, LANES, FLAP_W, pick, rand, disposeTree } from './util.js';
 import { SCENES, sceneAt, buildRoom, buildRoomSteps, wallItemFrom } from './scenes.js';
 import { createCat, BALL_R } from './cat.js';
-import { t, sceneName, lang, setLang, applyStatic } from './i18n.js';
+import { t, sceneName, lang, setLang, applyStatic, LANGS } from './i18n.js';
 const tr = t; // update() の中では t が経過時間の変数名と重なるので別名で使う
 import { startBgm, stopBgm, setBgmTempo, toggleMute, isMuted, prepareBgm } from './bgm.js';
 
@@ -321,9 +321,9 @@ function gameOver() {
 }
 
 // ---------- 結果のシェア ----------
-// 共有する URL は Web 版（GitHub Pages）。英語で遊んでいる人には英語で開くリンクにする
+// 共有する URL は Web 版（GitHub Pages）
 const SHARE_URL = 'https://techgymjp.github.io/cat/';
-const shareUrl = () => SHARE_URL + (lang === 'en' ? '?lang=en' : '');
+const shareUrl = () => SHARE_URL + (lang === 'ja' ? '' : '?lang=' + lang); // 日本語以外は、その言語で開くリンク
 function setupShare(place, n, sc, combo, revives = 0) {
   const text = t().shareText(place, n, sc, combo, revives);
   const tagList = [t().hashtags, 'techgym'];            // どの言語でも #techgym を付ける
@@ -484,15 +484,17 @@ renderer.domElement.addEventListener('pointerup', () => {
 });
 renderer.domElement.addEventListener('pointercancel', () => { ptr = null; input.dragX = null; });
 $('startBtn').onclick = () => { if (ready) withInterstitial(startGame); }; // プレイを始めるたびに全画面広告（アプリのみ）
-// 言語の切り替え
-const langBtn = $('langBtn');
+// 言語の切り替え（15言語から選ぶ）
+const langSel = $('langSel');
+for (const [code, name] of LANGS) langSel.add(new Option(name, code));
 const refreshLang = () => {
   applyStatic();
-  langBtn.textContent = t().langBtn;
+  langSel.value = lang;
   $('startBtn').textContent = ready ? t().start : t().loading;
   showFarthest();
 };
-langBtn.onclick = (e) => { e.stopPropagation(); setLang(lang === 'ja' ? 'en' : 'ja'); refreshLang(); };
+for (const ev of ['pointerdown', 'click']) langSel.addEventListener(ev, (e) => e.stopPropagation());
+langSel.onchange = () => { setLang(langSel.value); refreshLang(); };
 const muteBtn = $('mute');
 const showMute = () => { muteBtn.textContent = isMuted() ? '🔇' : '🔊'; };
 showMute();

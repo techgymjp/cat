@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neko Ball — Nasıl Oynanır</title>
+<style>
+  :root {
+    --bg: #f6efe3; --card: #fffaf2; --ink: #3b2a1e; --sub: #7a6553; --accent: #e0812f; --accent-dark: #b5651d;
+    --ok: #2f8a4a; --ng: #c2412d; --line: #ead9c2; --spark: #f5c542;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Yu Gothic", sans-serif; line-height: 1.8; }
+  header { text-align: center; padding: 40px 16px 24px; background: linear-gradient(#3b2a1e, #5a3e2b); color: #fff; }
+  header h1 { margin: 0; font-size: clamp(40px, 10vw, 72px); color: #ffcf6e; text-shadow: 0 4px 0 var(--accent-dark), 0 8px 16px rgba(0,0,0,.4); letter-spacing: .05em; }
+  header p { margin: 8px 0 20px; opacity: .9; }
+  .play { display: inline-block; font-size: 20px; font-weight: bold; padding: 12px 36px; border-radius: 999px; background: #ff9f43; color: #fff; text-decoration: none; box-shadow: 0 5px 0 var(--accent-dark); }
+  .play:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--accent-dark); }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--line); font-size: 14px; position: sticky; top: 0; z-index: 2; }
+  nav a { color: var(--accent-dark); text-decoration: none; }
+  main { max-width: 860px; margin: 0 auto; padding: 8px 16px 60px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin: 22px 0; }
+  h2 { margin: 0 0 10px; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+  h2 .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 17px; }
+  h3 { margin: 18px 0 6px; font-size: 17px; }
+  p { margin: 6px 0; }
+  img.shot { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; margin: 10px 0; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .box { border-radius: 12px; padding: 12px 14px; border: 2px solid var(--line); background: #fff; }
+  .box.ok { border-color: #9fd3ad; background: #f1faf3; }
+  .box.ng { border-color: #efb2a6; background: #fdf2ef; }
+  .box h3 { margin-top: 0; }
+  .ok-t { color: var(--ok); } .ng-t { color: var(--ng); }
+  ul { margin: 6px 0; padding-left: 1.3em; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3e6d3; width: 30%; }
+  kbd { display: inline-block; padding: 0 7px; border: 1px solid #cdb79c; border-bottom-width: 3px; border-radius: 6px; background: #fff; font-family: inherit; font-size: 14px; }
+  .scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .scenes figure { margin: 0; }
+  .scenes img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  .scenes figcaption { font-size: 14px; text-align: center; margin-top: 4px; }
+  .order { font-weight: bold; color: var(--accent-dark); }
+  .rooms { columns: 2 260px; column-gap: 24px; font-size: 14px; }
+  .rooms li { break-inside: avoid; margin-bottom: 4px; }
+  .tip { background: #fff4d6; border-left: 5px solid var(--spark); padding: 8px 12px; border-radius: 8px; margin: 10px 0; }
+  .gimmicks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .gimmicks .box img { width: 100%; border-radius: 8px; display: block; margin-bottom: 8px; }
+  footer { text-align: center; padding: 10px 16px 40px; color: var(--sub); font-size: 13px; }
+  /* ゲームの中で重ねて開いたとき（?embed=1）は、ページ内の「ゲームで遊ぶ」を出さない（上のバーにプレイ・もどるがある） */
+  .embed .play { display: none; }
+  .embed header { padding-top: 20px; }
+  nav .langs { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; font-size: 13px; }
+  /* スマホの細い画面で表がはみ出さないように */
+  @media (max-width: 480px) { th, td { padding: 6px 4px; font-size: 13px; overflow-wrap: anywhere; } }
+</style>
+<script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');</script>
+</head>
+<body>
+<header>
+  <h1>Neko Ball</h1>
+  <p>Nasıl oynanır</p>
+  <a class="play" href="index.html?lang=tr">Oyunu oyna ▶</a>
+</header>
+<nav>
+  <a href="#goal">Amaç</a><a href="#control">Kontroller</a><a href="#forms">İki biçim</a><a href="#break">Kırılabilenler</a><a href="#out">Oyun biter</a><a href="#ride">Tırmanma</a><a href="#door">Kedi kapıları</a><a href="#scenes">Odalar</a><a href="#gimmick">Sürprizler</a><a href="#score">Skor</a><!--LANGS--><span class="langs"><a href="howto.html" lang="ja" class="lang">日本語</a><a href="howto-en.html" lang="en" class="lang">English</a><a href="howto-ko.html" lang="ko" class="lang">한국어</a><a href="howto-zh-TW.html" lang="zh-Hant" class="lang">繁體中文</a><a href="howto-es.html" lang="es" class="lang">Español</a><a href="howto-fr.html" lang="fr" class="lang">Français</a><a href="howto-de.html" lang="de" class="lang">Deutsch</a><a href="howto-it.html" lang="it" class="lang">Italiano</a><a href="howto-pt.html" lang="pt" class="lang">Português</a><a href="howto-id.html" lang="id" class="lang">Bahasa Indonesia</a><a href="howto-vi.html" lang="vi" class="lang">Tiếng Việt</a><a href="howto-th.html" lang="th" class="lang">ไทย</a><a href="howto-ru.html" lang="ru" class="lang">Русский</a><a href="howto-ar.html" lang="ar" class="lang">العربية</a></span><script>if(document.documentElement.classList.contains('embed'))document.querySelectorAll('nav a.lang').forEach(a=>a.href+='?embed=1')</script><!--/LANGS-->
+</nav>
+<main>
+
+<section id="goal">
+  <h2><span class="num">1</span>Amaç</h2>
+  <p>Top gibi kıvrılmış bir kedi <b>ön kapıdan başlayıp evin derinliklerine doğru</b> yuvarlanıyor.</p>
+  <p>Mobilyalardan ve hayvanlardan kaç, puan için <b>parıldayan eşyaları ✨ art arda kırarak kombo yap</b> ve <b>kaç odaya ulaşabileceğini</b> gör!</p>
+  <p>Kedi kendi kendine ileri yuvarlanır. İlerledikçe hızlanır — müzik de hızlanır.</p>
+</section>
+
+<section id="control">
+  <h2><span class="num">2</span>Kontroller</h2>
+  <table>
+    <tr><th></th><th>Bilgisayar</th><th>Telefon / tablet</th></tr>
+    <tr><th>Sola / sağa git</th><td><kbd>←</kbd> <kbd>→</kbd> veya <kbd>A</kbd> <kbd>D</kbd><br>Fareyle sola ya da sağa sürükle</td><td>Ekranda sola ya da sağa sürükle</td></tr>
+    <tr><th>Zıpla</th><td><kbd>Boşluk</kbd> / <kbd>↑</kbd> / Tıkla</td><td>Ekrana dokun</td></tr>
+    <tr><th>Müzik aç / kapat</th><td colspan="2">Sağ üstteki 🔊 düğmesi</td></tr>
+  </table>
+  <p>Kedi her zıpladığında “miyav!” der.</p>
+</section>
+
+<section id="forms">
+  <h2><span class="num">3</span>Kedinin iki biçimi</h2>
+  <img class="shot" src="img/cats.jpg" alt="Kedi biçimi (solda) ve kıvrılmış top biçimi (sağda)" onerror="this.remove()">
+  <div class="cols">
+    <div class="box">
+      <h3>🟠 Top (yerde)</h3>
+      <p>Kedi çoğu zaman top gibi kıvrılıp yerde yuvarlanır.</p>
+      <p>Kedi kapısından yalnızca top hâlindeyken geçebilirsin.</p>
+    </div>
+    <div class="box">
+      <h3>🐈 Kedi (zıplarken ya da mobilyanın üstündeyken)</h3>
+      <p>Zıpladığında kedi gerinir ve yeniden kedi hâline döner.</p>
+      <p>Bir masaya ya da sandalyeye konarsa üstünde tıpış tıpış yürür.</p>
+    </div>
+  </div>
+</section>
+
+<section id="break">
+  <h2><span class="num">4</span>Kırabileceğin eşyalar ✨</h2>
+  <p><b>Parıldayan ve tabanında hafif bir ışıltı olan</b> her şey kırılabilir — top hâlindeyken de, kedi hâlindeyken de. <b>Her biri 20 puan</b>, kombo ile 100 puana kadar.</p>
+  <img class="shot" src="img/breakable.jpg" alt="Kırılabilen parıldayan bir eşya" onerror="this.remove()">
+  <div class="cols">
+    <div class="box ok">
+      <h3 class="ok-t">Yerde</h3>
+      <ul><li>Saksı bitkileri ve çiçek saksıları</li><li>Vantilatörler</li><li>Robot süpürgeler (sağa sola gezinir)</li><li>Çamaşırlar (yığınlar ve sepetler)</li><li>Ayaklı vazolar, blok kuleleri, fenerler, top sepetleri</li></ul>
+    </div>
+    <div class="box ok">
+      <h3 class="ok-t">Masaların ve tezgâhların üstünde</h3>
+      <ul><li>Vazolar ve küçük vazolar</li><li>Akvaryum kavanozları</li><li>Kumbaralar</li><li>Küçük saksı bitkileri</li><li>Tabaklar, çay fincanları, demlikler, kupalar, bardaklar, şişeler, figürler</li></ul>
+    </div>
+  </div>
+  <p class="tip">Masadaki eşyaları kırmak için masaya zıpla ve yürüyerek üstlerine git.</p>
+</section>
+
+<section id="out">
+  <h2><span class="num">5</span>Bunlara çarparsan oyun biter</h2>
+  <p>Tek bir canın var. Bunlardan herhangi birine çarparsan oyun sona erer.</p>
+  <div class="cols">
+    <div class="box ng">
+      <h3 class="ng-t">Mobilyalar ve sabit eşyalar</h3>
+      <ul>
+        <li>Masalar, alçak masalar, kotatsu, kanepeler, yataklar, bilardo ve masa tenisi masaları, piyano</li>
+        <li>Sandalyeler ve tabureler</li>
+        <li>Karton kutular, şemsiyelikler, elektrik süpürgeleri, servis arabaları, sandıklar, kasalar</li>
+        <li>Lambalar, mangallar, katlanır paravanlar, küreler, nota sehpaları, hoparlörler</li>
+      </ul>
+    </div>
+    <div class="box ng">
+      <h3 class="ng-t">Hayvanlar, hareketli şeyler ve duvarlar</h3>
+      <ul>
+        <li>Koridorda üstüne gelen elektrik süpürgesi</li>
+        <li>Japon oturma odasındaki koca kedi</li>
+        <li>Misafir salonundaki koca köpek</li>
+        <li>Her kedi kapısının çevresindeki duvar</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ride">
+  <h2><span class="num">6</span>Mobilyalara tırmanma</h2>
+  <p>Masalar, kanepeler, yataklar, sandalyeler ve benzeri mobilyaların <b>üstüne zıplayabilirsin</b>. Yandan çarpmak oyunu bitirir ama üstüne konmak sorun değil.</p>
+  <p>Zıplayışın biraz kısa kalsa bile kenara yetişirsen kedi kendini yukarı çeker.</p>
+  <h3>Yolu kesen mobilyalar</h3>
+  <p>Bazı mobilyalar odanın bir ucundan öbür ucuna uzanır, etrafından dolaşamazsın. <b>Üstünden atla.</b></p>
+  <ul><li>Giriş holündeki basamak</li><li>Enine konmuş bir yatak</li><li>Mutfak ve bar tezgâhları</li><li>Alçak bir kitaplık, enine bir masa tenisi masası, tuğla bir saksılık, kasalardan bir duvar</li></ul>
+</section>
+
+<section id="door">
+  <h2><span class="num">7</span>Kedi kapıları sonraki odaya açılır</h2>
+  <img class="shot" src="img/door.jpg" alt="İki oda arasındaki kedi kapısı" onerror="this.remove()">
+  <p>Odaların arasında bir duvar vardır; bir kapının, sürgülü bir bölmenin ya da gizli bir kitaplığın altında da bir <b>kedi kapısı</b> bulunur.</p>
+  <ul>
+    <li>Kapıya hizalanmak için kendin sağa sola yönlen.</li>
+    <li>İçinden <b>top hâlinde, yerde</b> yuvarlanarak geç. Hâlâ havadaysan üstündeki duvara çarparsın!</li>
+    <li>Kedi kapısını ıskalarsan duvara çarparsın — oyun biter.</li>
+  </ul>
+  <p class="tip">Kedi kapısının hemen önünde ve hemen arkasında hiçbir engel yoktur; ilk üç kapı da daha geniştir. Hizalanmak için acele etme.</p>
+</section>
+
+<section id="scenes">
+  <h2><span class="num">8</span>Oda sırası</h2>
+  <p class="order">Giriş Holü → Koridor → Japon Oturma Odası → Veranda → Tatami Odası → Yatak Odası → Çocuk Odası → Çalışma Odası → Gizli Hobi Odası → Mutfak → Ev Barı → Karaoke Odası → Bilardo Odası → Masa Tenisi Odası → Tuğla Şömineli Oda → Misafir Salonu → Müzik Odası → Kapalı Bahçe → Çatı Katı → Akvaryum Odası</p>
+  <p>Akvaryum Odası’ndan (20. oda) sonra 2. tur Koridor’dan başlar. Toplam 20 oda vardır.</p>
+  <ul class="rooms">
+    <li><b>Veranda</b>: bahçeye açılan cam kapılar. Bonsaileri ve sivrisinek spirallerini kır. Şogi tahtasına dikkat.</li>
+    <li><b>Çocuk Odası</b>: rengârenk zemin ve ranzalar. Blok kulelerini kır. Sallanan ata ve oyuncak sandığına dikkat.</li>
+    <li><b>Çalışma Odası</b>: her yer kitaplık dolu. Alçak bir kitaplık yolu keser. Kitap yığınlarına dikkat.</li>
+    <li><b>Gizli Hobi Odası</b>: çalışma odasındaki gizli kitaplık kapısından girilir. Figürleri kır. Maket tren yolunun üstüne çık.</li>
+    <li><b>Ev Barı</b>: bar tezgâhı yolu keser. Bardakları ve şişeleri kır. Bar taburelerine dikkat.</li>
+    <li><b>Karaoke Odası</b>: disko topu ve dev ekran. Tefleri ve marakasları kır. Mikrofon ayaklarına ve hoparlörlere dikkat.</li>
+    <li><b>Bilardo Odası</b>: bilardo masasına çık ve üstündeki topları kır. Isteka sehpalarına dikkat.</li>
+    <li><b>Masa Tenisi Odası</b>: masaya çık (enine duran masa yolu keser). Top sepetlerini kır.</li>
+    <li><b>Tuğla Şömineli Oda</b>: tuğla duvarlar ve harıl harıl yanan bir şömine. Fenerleri ve bibloları kır. Odun yığınlarına ve sallanan sandalyelere dikkat.</li>
+    <li><b>Müzik Odası</b>: kuyruklu piyanonun üstüne çık. Metronomları kır. Nota sehpalarına ve çello kutularına dikkat.</li>
+    <li><b>Kapalı Bahçe</b>: cam bir kış bahçesi. Çiçek saksılarını ve sulama kovalarını kır. Tuğla bir saksılık yolu keser.</li>
+    <li><b>Çatı Katı</b>: eğimli çatı ve kirişler. Fenerleri kır. Eski sandıklara, kasalara ve sallanan ata dikkat.</li>
+    <li><b>Akvaryum Odası</b> (20. oda): içinde balıkların yüzdüğü dev tanklar ve mavi bir ışıltı. Akvaryum kavanozlarını, küçük tankları, balık yemlerini ve mercanları kır. Tank kapaklarının üstünde yürüyebilirsin. Kabarcık sütunlarına dikkat.</li>
+  </ul>
+  <div class="scenes">
+    <figure><img src="img/scene_genkan.jpg" alt="Giriş Holü" onerror="this.parentNode.remove()"><figcaption>Giriş Holü</figcaption></figure>
+    <figure><img src="img/scene_rouka.jpg" alt="Koridor" onerror="this.parentNode.remove()"><figcaption>Koridor</figcaption></figure>
+    <figure><img src="img/scene_chanoma.jpg" alt="Japon Oturma Odası" onerror="this.parentNode.remove()"><figcaption>Japon Oturma Odası</figcaption></figure>
+    <figure><img src="img/scene_washitsu.jpg" alt="Tatami Odası" onerror="this.parentNode.remove()"><figcaption>Tatami Odası</figcaption></figure>
+    <figure><img src="img/scene_yoshitsu.jpg" alt="Yatak Odası" onerror="this.parentNode.remove()"><figcaption>Yatak Odası</figcaption></figure>
+    <figure><img src="img/scene_kitchen.jpg" alt="Mutfak" onerror="this.parentNode.remove()"><figcaption>Mutfak</figcaption></figure>
+    <figure><img src="img/scene_oosetsu.jpg" alt="Misafir Salonu" onerror="this.parentNode.remove()"><figcaption>Misafir Salonu</figcaption></figure>
+  </div>
+</section>
+
+<section id="gimmick">
+  <h2><span class="num">9</span>Odalardaki sürprizler</h2>
+  <div class="gimmicks">
+    <div class="box">
+      <img src="img/gm_vacuum.jpg" alt="Üstüne doğru gelen bir elektrik süpürgesi" onerror="this.remove()">
+      <h3>Koridor: hücum eden süpürge</h3>
+      <p>Doğrudan üstüne gelir. İlk turda sadece düz gelir; 2. turdan itibaren seni sağa sola da takip eder. Kaç ya da üstünden atla.</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_cat.jpg" alt="Minderin üstünde uyuyan koca tekir kedi" onerror="this.remove()">
+      <h3>Japon oturma odası: uyuyan koca kedi</h3>
+      <p>Yanından top hâlinde yuvarlanarak geçersen tüyleri diken diken uyanır, tıslar ve büyür. Sessizce üstünden atlarsan uyumaya devam eder.</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_puddle.jpg" alt="Islak bir zemin" onerror="this.remove()">
+      <h3>Mutfak: ıslak zemin</h3>
+      <p>Dökülmüş suyun üstünden yuvarlanırsan yana kayarsın ve bir an kontrolü kaybedersin. Ötesinde ne beklediğine dikkat!</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_dog.jpg" alt="Halının üstünde uyuyan koca köpek" onerror="this.remove()">
+      <h3>Misafir salonu: uyuyan koca köpek</h3>
+      <p>Odanın bir kenarı boyunca uyur. Ona çarparsan oyun biter. Üstünden atlarsan “Hav!” diye havlar.</p>
+    </div>
+  </div>
+</section>
+
+<section id="score">
+  <h2><span class="num">10</span>Skor</h2>
+  <p><b>Skor = gidilen mesafe (m) + kırılan eşyaların puanı</b></p>
+  <h3>Kombolar</h3>
+  <p>Komboyu sürdürmek ve çarpanı artırmak için sonraki eşyayı <b>2,5 saniye içinde</b> kır.</p>
+  <table>
+    <tr><th>Kombo</th><td>1.</td><td>2.</td><td>3.</td><td>4.</td><td>5. ve sonrası</td></tr>
+    <tr><th>Eşya başına puan</th><td>20</td><td>40 (×2)</td><td>60 (×3)</td><td>80 (×4)</td><td>100 (×5)</td></tr>
+  </table>
+  <p>Kombo sırasında ekranın üstünde “3 KOMBO! ×3” yazısı ve bir süre çubuğu belirir. Eşya kırmak için yolundan sapmak hızla karşılığını verir.</p>
+  <h3>Ne kadar ilerlediğin</h3>
+  <p>Sol üstteki 🚪 hangi odada olduğunu gösterir. Oyun sonu ekranında “Ulaşılan: Tatami Odası (5. oda)” gibi bir yazı çıkar ve ulaştığın en uzak oda rekorun olarak kaydedilir (sonraki turlar “2. tur” olarak gösterilir).</p>
+  <p>En iyi skorun ve ulaştığın en uzak oda tarayıcına kaydedilir.</p>
+  <p>Müzik, Offenbach’ın “Galop Infernal” eseri (kankan) — Japonya’da okul spor şenliklerindeki koşu yarışlarının klasik müziği.</p>
+</section>
+
+<p style="text-align:center"><a class="play" href="index.html?lang=tr">Oyunu oyna ▶</a></p>
+</main>
+<footer>Neko Ball</footer>
+</body>
+</html>

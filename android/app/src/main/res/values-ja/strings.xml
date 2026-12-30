@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- 日本語の端末でのアプリ名（Google Play の掲載名にそろえる） -->
+    <string name="app_name">猫ボール</string>
+    <string name="title_activity_main">猫ボール</string>
+</resources>

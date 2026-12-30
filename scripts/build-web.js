@@ -6,7 +6,9 @@ const root = path.join(__dirname, '..');
 const out = path.join(root, 'www');
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
-for (const item of ['index.html', 'howto.html', 'howto-en.html', 'js', 'img', 'vendor']) {
+// 遊び方ページは言語ごとにある（howto.html は日本語、howto-<言語>.html）
+const howtos = fs.readdirSync(root).filter(f => /^howto(-[\w-]+)?\.html$/.test(f));
+for (const item of ['index.html', ...howtos, 'js', 'img', 'vendor']) {
   const src = path.join(root, item);
   if (fs.existsSync(src)) fs.cpSync(src, path.join(out, item), { recursive: true });
 }

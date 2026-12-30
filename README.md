@@ -77,8 +77,9 @@ Playwright（npm の playwright と Chromium）が必要。
 - `js/bgm.js` … BGM（天国と地獄）
 - `js/textures.js` … 床・壁などのテクスチャ生成
 - `js/cat.js` … ネコのモデル（茶トラ・キジトラ）
-- `js/i18n.js` … 日本語・英語の文言
-- `howto.html` / `howto-en.html` … 遊び方ページ（日本語・英語）
+- `js/i18n.js` … 言語の切り替え（15言語：日本語・英語・韓国語・中国語（繁体字）・スペイン語・フランス語・ドイツ語・イタリア語・ポルトガル語・インドネシア語・ベトナム語・タイ語・トルコ語・ロシア語・アラビア語）。端末の言語で自動で選び、タイトル画面のメニューや `?lang=ko` などでも切り替えられる。15言語以外は英語
+- `js/lang/<言語>.js` … 各言語の文言
+- `howto.html`（日本語）/ `howto-<言語>.html` … 遊び方ページ。上のメニューの言語リンクは `node tools/howto-langs.js` で入れる
 - `tools/simulate.js` … 腕前別シミュレーション
 - `js/ads.js` … AdMob 広告（アプリのときだけ動く）／`js/ads-config.js`・`js/build-info.js` … ビルド時に上書きされる設定
 - `vendor/three/` … three.js（アプリに同梱するためリポジトリに入れている）

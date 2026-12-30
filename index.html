@@ -21,7 +21,7 @@
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1410; font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Yu Gothic", sans-serif; }
   canvas { display: block; touch-action: none; }
-  #hud { position: fixed; top: 12px; left: 16px; right: 16px; display: flex; justify-content: space-between; color: #fff; font-size: 20px; font-weight: bold; text-shadow: 0 2px 4px rgba(0,0,0,.6); pointer-events: none; }
+  #hud { position: fixed; top: 12px; left: 16px; right: 16px; display: flex; justify-content: space-between; color: #fff; font-size: 20px; font-weight: bold; text-shadow: 0 2px 4px rgba(0,0,0,.6); pointer-events: none; direction: ltr; } /* 右から左の言語でも、ゲーム画面の表示は左右を入れかえない（遊び方の説明と合わせる） */
   .screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; color: #fff; text-align: center; background: rgba(30, 18, 10, .55); padding: max(60px, calc(env(safe-area-inset-top, 0px) + 52px)) 16px max(20px, env(safe-area-inset-bottom, 0px)); box-sizing: border-box; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .screen > * { flex: none; }
   /* 収まるときは上下中央、はみ出すときは上から並べてスクロール */
@@ -45,7 +45,9 @@
     .howto { margin-top: 10px; }
   }
   #mute { pointer-events: auto; background: rgba(0,0,0,.25); border: none; border-radius: 999px; font-size: 22px; width: 44px; height: 44px; cursor: pointer; }
-  #langBtn { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: 16px; margin: 0 !important; font-size: 15px !important; padding: 6px 16px !important; background: rgba(255,255,255,.18) !important; box-shadow: none !important; border: 1px solid rgba(255,255,255,.5) !important; }
+  #langSel { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: 16px; margin: 0; font: inherit; font-size: 15px; padding: 6px 12px; border-radius: 999px; color: #fff; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.5); cursor: pointer; }
+  #langSel option { color: #222; background: #fff; }
+  [dir="rtl"] #langSel { right: auto; left: 16px; }
   .share { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 14px; }
   .share .sh-main { margin-top: 0 !important; font-size: 17px !important; padding: 8px 26px !important; background: #3a86d4 !important; box-shadow: 0 4px 0 #22558a !important; }
   .sh-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -104,7 +106,7 @@
 <div id="pops"></div>
 
 <div id="title" class="screen">
-  <button id="langBtn" type="button">English</button>
+  <select id="langSel" aria-label="Language"></select>
   <h1 data-i18n="title">猫ボール</h1>
   <p data-i18n="intro">ころがるネコで、家の奥までどこまで行ける？</p>
   <p class="keys" data-i18n-html="keys">PC：← → / A D で左右　クリック / スペースでジャンプ<br>スマホ：左右にドラッグで移動　タップでジャンプ</p>

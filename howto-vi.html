@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neko Ball — Cách chơi</title>
+<style>
+  :root {
+    --bg: #f6efe3; --card: #fffaf2; --ink: #3b2a1e; --sub: #7a6553; --accent: #e0812f; --accent-dark: #b5651d;
+    --ok: #2f8a4a; --ng: #c2412d; --line: #ead9c2; --spark: #f5c542;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Yu Gothic", sans-serif; line-height: 1.8; }
+  header { text-align: center; padding: 40px 16px 24px; background: linear-gradient(#3b2a1e, #5a3e2b); color: #fff; }
+  header h1 { margin: 0; font-size: clamp(40px, 10vw, 72px); color: #ffcf6e; text-shadow: 0 4px 0 var(--accent-dark), 0 8px 16px rgba(0,0,0,.4); letter-spacing: .05em; }
+  header p { margin: 8px 0 20px; opacity: .9; }
+  .play { display: inline-block; font-size: 20px; font-weight: bold; padding: 12px 36px; border-radius: 999px; background: #ff9f43; color: #fff; text-decoration: none; box-shadow: 0 5px 0 var(--accent-dark); }
+  .play:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--accent-dark); }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--line); font-size: 14px; position: sticky; top: 0; z-index: 2; }
+  nav a { color: var(--accent-dark); text-decoration: none; }
+  main { max-width: 860px; margin: 0 auto; padding: 8px 16px 60px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin: 22px 0; }
+  h2 { margin: 0 0 10px; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+  h2 .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 17px; }
+  h3 { margin: 18px 0 6px; font-size: 17px; }
+  p { margin: 6px 0; }
+  img.shot { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; margin: 10px 0; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .box { border-radius: 12px; padding: 12px 14px; border: 2px solid var(--line); background: #fff; }
+  .box.ok { border-color: #9fd3ad; background: #f1faf3; }
+  .box.ng { border-color: #efb2a6; background: #fdf2ef; }
+  .box h3 { margin-top: 0; }
+  .ok-t { color: var(--ok); } .ng-t { color: var(--ng); }
+  ul { margin: 6px 0; padding-left: 1.3em; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3e6d3; width: 30%; }
+  kbd { display: inline-block; padding: 0 7px; border: 1px solid #cdb79c; border-bottom-width: 3px; border-radius: 6px; background: #fff; font-family: inherit; font-size: 14px; }
+  .scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .scenes figure { margin: 0; }
+  .scenes img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  .scenes figcaption { font-size: 14px; text-align: center; margin-top: 4px; }
+  .order { font-weight: bold; color: var(--accent-dark); }
+  .rooms { columns: 2 260px; column-gap: 24px; font-size: 14px; }
+  .rooms li { break-inside: avoid; margin-bottom: 4px; }
+  .tip { background: #fff4d6; border-left: 5px solid var(--spark); padding: 8px 12px; border-radius: 8px; margin: 10px 0; }
+  .gimmicks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .gimmicks .box img { width: 100%; border-radius: 8px; display: block; margin-bottom: 8px; }
+  footer { text-align: center; padding: 10px 16px 40px; color: var(--sub); font-size: 13px; }
+  /* ゲームの中で重ねて開いたとき（?embed=1）は、ページ内の「ゲームで遊ぶ」を出さない（上のバーにプレイ・もどるがある） */
+  .embed .play { display: none; }
+  .embed header { padding-top: 20px; }
+  nav .langs { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; font-size: 13px; }
+  /* スマホの細い画面で表がはみ出さないように */
+  @media (max-width: 480px) { th, td { padding: 6px 4px; font-size: 13px; overflow-wrap: anywhere; } }
+</style>
+<script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');</script>
+</head>
+<body>
+<header>
+  <h1>Neko Ball</h1>
+  <p>Cách chơi</p>
+  <a class="play" href="index.html?lang=vi">Chơi ngay ▶</a>
+</header>
+<nav>
+  <a href="#goal">Mục tiêu</a><a href="#control">Điều khiển</a><a href="#forms">Hai dạng</a><a href="#break">Đồ phá được</a><a href="#out">Thua cuộc</a><a href="#ride">Leo lên</a><a href="#door">Cửa mèo</a><a href="#scenes">Các phòng</a><a href="#gimmick">Bất ngờ</a><a href="#score">Điểm</a><!--LANGS--><span class="langs"><a href="howto.html" lang="ja" class="lang">日本語</a><a href="howto-en.html" lang="en" class="lang">English</a><a href="howto-ko.html" lang="ko" class="lang">한국어</a><a href="howto-zh-TW.html" lang="zh-Hant" class="lang">繁體中文</a><a href="howto-es.html" lang="es" class="lang">Español</a><a href="howto-fr.html" lang="fr" class="lang">Français</a><a href="howto-de.html" lang="de" class="lang">Deutsch</a><a href="howto-it.html" lang="it" class="lang">Italiano</a><a href="howto-pt.html" lang="pt" class="lang">Português</a><a href="howto-id.html" lang="id" class="lang">Bahasa Indonesia</a><a href="howto-th.html" lang="th" class="lang">ไทย</a><a href="howto-tr.html" lang="tr" class="lang">Türkçe</a><a href="howto-ru.html" lang="ru" class="lang">Русский</a><a href="howto-ar.html" lang="ar" class="lang">العربية</a></span><script>if(document.documentElement.classList.contains('embed'))document.querySelectorAll('nav a.lang').forEach(a=>a.href+='?embed=1')</script><!--/LANGS-->
+</nav>
+<main>
+
+<section id="goal">
+  <h2><span class="num">1</span>Mục tiêu</h2>
+  <p>Một chú mèo cuộn tròn như quả bóng lăn <b>từ cửa trước vào sâu dần trong nhà</b>.</p>
+  <p>Né đồ đạc và các con vật, <b>phá liên tiếp những món đồ lấp lánh ✨</b> để ghi điểm combo, và xem <b>bạn đi được bao nhiêu phòng</b>!</p>
+  <p>Mèo tự lăn về phía trước. Càng đi xa càng nhanh — và nhạc cũng dồn dập hơn.</p>
+</section>
+
+<section id="control">
+  <h2><span class="num">2</span>Điều khiển</h2>
+  <table>
+    <tr><th></th><th>Máy tính</th><th>Điện thoại / máy tính bảng</th></tr>
+    <tr><th>Sang trái / phải</th><td><kbd>←</kbd> <kbd>→</kbd> hoặc <kbd>A</kbd> <kbd>D</kbd><br>Kéo chuột sang trái hoặc phải</td><td>Kéo trên màn hình sang trái hoặc phải</td></tr>
+    <tr><th>Nhảy</th><td><kbd>Space</kbd> / <kbd>↑</kbd> / Nhấp chuột</td><td>Chạm vào màn hình</td></tr>
+    <tr><th>Bật / tắt nhạc</th><td colspan="2">Nút 🔊 ở góc trên bên phải</td></tr>
+  </table>
+  <p>Mỗi lần nhảy, mèo lại kêu “meo!”.</p>
+</section>
+
+<section id="forms">
+  <h2><span class="num">3</span>Hai dạng của chú mèo</h2>
+  <img class="shot" src="img/cats.jpg" alt="Dạng mèo (trái) và dạng bóng cuộn tròn (phải)" onerror="this.remove()">
+  <div class="cols">
+    <div class="box">
+      <h3>🟠 Bóng (trên sàn)</h3>
+      <p>Phần lớn thời gian, mèo cuộn tròn thành quả bóng và lăn trên sàn.</p>
+      <p>Chỉ dạng bóng mới lăn qua được cửa mèo.</p>
+    </div>
+    <div class="box">
+      <h3>🐈 Mèo (khi nhảy hoặc ở trên đồ đạc)</h3>
+      <p>Khi nhảy, mèo duỗi người ra và trở lại thành mèo.</p>
+      <p>Đáp xuống bàn hay ghế thì mèo sẽ lon ton đi trên đó.</p>
+    </div>
+  </div>
+</section>
+
+<section id="break">
+  <h2><span class="num">4</span>Đồ vật phá được ✨</h2>
+  <p>Mọi món đồ <b>lấp lánh và có vầng sáng nhẹ quanh chân</b> đều phá được — dù ở dạng bóng hay dạng mèo. <b>Mỗi món 20 điểm</b>, lên tới 100 điểm khi có combo.</p>
+  <img class="shot" src="img/breakable.jpg" alt="Một món đồ lấp lánh có thể phá" onerror="this.remove()">
+  <div class="cols">
+    <div class="box ok">
+      <h3 class="ok-t">Trên sàn</h3>
+      <ul><li>Chậu cây và chậu hoa</li><li>Quạt điện</li><li>Robot hút bụi (chạy qua lại trái phải)</li><li>Đồ giặt (đống quần áo và giỏ)</li><li>Bình hoa trên bệ, tháp xếp khối, đèn lồng, giỏ bóng</li></ul>
+    </div>
+    <div class="box ok">
+      <h3 class="ok-t">Trên bàn và quầy</h3>
+      <ul><li>Bình hoa và lọ cắm hoa nhỏ</li><li>Bể cá vàng</li><li>Heo đất</li><li>Chậu cây nhỏ</li><li>Đĩa, tách trà, ấm trà, cốc, ly, chai, mô hình</li></ul>
+    </div>
+  </div>
+  <p class="tip">Muốn phá đồ trên bàn, hãy nhảy lên bàn rồi đi thẳng vào chúng.</p>
+</section>
+
+<section id="out">
+  <h2><span class="num">5</span>Đụng vào là thua</h2>
+  <p>Bạn chỉ có một mạng. Đụng phải bất cứ thứ nào dưới đây là trò chơi kết thúc.</p>
+  <div class="cols">
+    <div class="box ng">
+      <h3 class="ng-t">Đồ đạc và vật cố định</h3>
+      <ul>
+        <li>Bàn, bàn thấp, kotatsu, sofa, giường, bàn bi-a và bàn bóng bàn, đàn piano</li>
+        <li>Ghế và ghế đẩu</li>
+        <li>Thùng các-tông, giá để ô, máy hút bụi, xe đẩy, rương, thùng gỗ</li>
+        <li>Đèn, lò than, bình phong gấp, quả địa cầu, giá nhạc, loa</li>
+      </ul>
+    </div>
+    <div class="box ng">
+      <h3 class="ng-t">Con vật, vật di chuyển và tường</h3>
+      <ul>
+        <li>Máy hút bụi lao tới trong hành lang</li>
+        <li>Mèo lớn trong phòng khách kiểu Nhật</li>
+        <li>Chó lớn trong phòng tiếp khách</li>
+        <li>Bức tường quanh mỗi cửa mèo</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ride">
+  <h2><span class="num">6</span>Leo lên đồ đạc</h2>
+  <p>Bàn, sofa, giường, ghế và các đồ đạc tương tự <b>đều có thể nhảy lên</b>. Đụng từ bên hông là thua, nhưng đáp lên trên thì không sao.</p>
+  <p>Nếu nhảy hơi thiếu một chút, chỉ cần với tới mép là mèo sẽ tự leo lên.</p>
+  <h3>Đồ đạc chắn đường</h3>
+  <p>Có những món đồ trải dài hết bề ngang căn phòng nên không thể đi vòng. <b>Hãy nhảy qua.</b></p>
+  <ul><li>Bậc thềm ở sảnh vào</li><li>Giường đặt nằm ngang</li><li>Quầy bếp và quầy bar</li><li>Kệ sách thấp, bàn bóng bàn đặt ngang, bồn hoa bằng gạch, bức tường thùng gỗ</li></ul>
+</section>
+
+<section id="door">
+  <h2><span class="num">7</span>Cửa mèo dẫn sang phòng kế tiếp</h2>
+  <img class="shot" src="img/door.jpg" alt="Cửa mèo giữa hai phòng" onerror="this.remove()">
+  <p>Giữa các phòng có một bức tường, với <b>cửa mèo</b> ở chân cánh cửa, cửa trượt hoặc kệ sách bí mật.</p>
+  <ul>
+    <li>Tự điều khiển sang trái hoặc phải để canh thẳng cửa mèo.</li>
+    <li>Lăn qua <b>ở dạng bóng, trên sàn</b>. Nếu còn đang ở trên không, bạn sẽ đụng vào tường phía trên!</li>
+    <li>Trượt khỏi cửa mèo là đụng tường — thua cuộc.</li>
+  </ul>
+  <p class="tip">Ngay trước và ngay sau cửa mèo không có chướng ngại vật nào, và ba cửa mèo đầu tiên rộng hơn. Cứ từ từ mà canh.</p>
+</section>
+
+<section id="scenes">
+  <h2><span class="num">8</span>Thứ tự các phòng</h2>
+  <p class="order">Sảnh vào → Hành lang → Phòng khách kiểu Nhật → Hiên nhà → Phòng tatami → Phòng ngủ → Phòng trẻ em → Phòng đọc sách → Phòng sở thích bí mật → Nhà bếp → Quầy bar tại gia → Phòng karaoke → Phòng bi-a → Phòng bóng bàn → Phòng lò sưởi gạch → Phòng tiếp khách → Phòng nhạc → Vườn trong nhà → Gác mái → Phòng thủy cung</p>
+  <p>Sau Phòng thủy cung (phòng 20), vòng 2 bắt đầu lại từ Hành lang. Tổng cộng có 20 phòng.</p>
+  <ul class="rooms">
+    <li><b>Hiên nhà</b>: cửa kính nhìn ra vườn. Phá cây bonsai và nhang muỗi. Coi chừng bàn cờ shogi.</li>
+    <li><b>Phòng trẻ em</b>: sàn nhà sặc sỡ và giường tầng. Phá các tháp xếp khối. Coi chừng ngựa bập bênh và thùng đồ chơi.</li>
+    <li><b>Phòng đọc sách</b>: kệ sách khắp nơi. Một kệ sách thấp chắn đường. Coi chừng các chồng sách.</li>
+    <li><b>Phòng sở thích bí mật</b>: vào qua cánh cửa kệ sách bí mật trong Phòng đọc sách. Phá các mô hình. Leo lên mô hình đường ray tàu hỏa.</li>
+    <li><b>Quầy bar tại gia</b>: quầy bar chắn đường. Phá ly và chai. Coi chừng ghế quầy bar.</li>
+    <li><b>Phòng karaoke</b>: quả cầu gương và màn hình lớn. Phá trống lắc và maracas. Coi chừng chân micro và loa.</li>
+    <li><b>Phòng bi-a</b>: leo lên bàn bi-a và phá những quả bóng trên đó. Coi chừng giá để cơ.</li>
+    <li><b>Phòng bóng bàn</b>: leo lên bàn (chiếc đặt ngang chắn đường). Phá các giỏ bóng.</li>
+    <li><b>Phòng lò sưởi gạch</b>: tường gạch và lò sưởi rực lửa. Phá đèn lồng và tượng nhỏ. Coi chừng đống củi và ghế bập bênh.</li>
+    <li><b>Phòng nhạc</b>: leo lên đàn grand piano. Phá máy đếm nhịp. Coi chừng giá nhạc và hộp đàn cello.</li>
+    <li><b>Vườn trong nhà</b>: một phòng kính đầy nắng. Phá chậu hoa và bình tưới. Bồn hoa bằng gạch chắn đường.</li>
+    <li><b>Gác mái</b>: mái dốc và xà nhà. Phá đèn lồng. Coi chừng rương cũ, thùng gỗ và ngựa bập bênh.</li>
+    <li><b>Phòng thủy cung</b> (phòng 20): bể lớn đầy cá bơi lội và ánh sáng xanh. Phá bể cá vàng, bể cá nhỏ, thức ăn cho cá và san hô. Có thể đi trên nắp bể. Coi chừng các cột bong bóng.</li>
+  </ul>
+  <div class="scenes">
+    <figure><img src="img/scene_genkan.jpg" alt="Sảnh vào" onerror="this.parentNode.remove()"><figcaption>Sảnh vào</figcaption></figure>
+    <figure><img src="img/scene_rouka.jpg" alt="Hành lang" onerror="this.parentNode.remove()"><figcaption>Hành lang</figcaption></figure>
+    <figure><img src="img/scene_chanoma.jpg" alt="Phòng khách kiểu Nhật" onerror="this.parentNode.remove()"><figcaption>Phòng khách kiểu Nhật</figcaption></figure>
+    <figure><img src="img/scene_washitsu.jpg" alt="Phòng tatami" onerror="this.parentNode.remove()"><figcaption>Phòng tatami</figcaption></figure>
+    <figure><img src="img/scene_yoshitsu.jpg" alt="Phòng ngủ" onerror="this.parentNode.remove()"><figcaption>Phòng ngủ</figcaption></figure>
+    <figure><img src="img/scene_kitchen.jpg" alt="Nhà bếp" onerror="this.parentNode.remove()"><figcaption>Nhà bếp</figcaption></figure>
+    <figure><img src="img/scene_oosetsu.jpg" alt="Phòng tiếp khách" onerror="this.parentNode.remove()"><figcaption>Phòng tiếp khách</figcaption></figure>
+  </div>
+</section>
+
+<section id="gimmick">
+  <h2><span class="num">9</span>Bất ngờ trong các phòng</h2>
+  <div class="gimmicks">
+    <div class="box">
+      <img src="img/gm_vacuum.jpg" alt="Máy hút bụi lao về phía bạn" onerror="this.remove()">
+      <h3>Hành lang: máy hút bụi lao tới</h3>
+      <p>Nó lao thẳng về phía bạn. Ở vòng đầu nó chỉ chạy thẳng; từ vòng 2 nó còn bám theo bạn sang trái phải. Hãy né hoặc nhảy qua.</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_cat.jpg" alt="Một chú mèo mướp lớn ngủ trên đệm" onerror="this.remove()">
+      <h3>Phòng khách kiểu Nhật: mèo lớn đang ngủ</h3>
+      <p>Lăn ngang qua ở dạng bóng là nó sẽ thức dậy, xù lông “khè” và to phình lên. Nhảy qua thật khẽ thì nó vẫn ngủ say.</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_puddle.jpg" alt="Sàn nhà ướt" onerror="this.remove()">
+      <h3>Nhà bếp: sàn ướt</h3>
+      <p>Lăn qua vũng nước đổ là bạn sẽ trượt sang ngang, mất kiểm soát trong giây lát. Coi chừng thứ đang chờ ở phía trước!</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_dog.jpg" alt="Một chú chó lớn ngủ trên thảm" onerror="this.remove()">
+      <h3>Phòng tiếp khách: chó lớn đang ngủ</h3>
+      <p>Nó nằm ngủ dọc một bên phòng. Đụng vào là thua. Nhảy qua thì nó sẽ sủa “Gâu!”</p>
+    </div>
+  </div>
+</section>
+
+<section id="score">
+  <h2><span class="num">10</span>Điểm</h2>
+  <p><b>Điểm = quãng đường đã đi (m) + điểm từ đồ vật đã phá</b></p>
+  <h3>Combo</h3>
+  <p>Phá món tiếp theo <b>trong vòng 2,5 giây</b> để duy trì combo và tăng hệ số nhân.</p>
+  <table>
+    <tr><th>Combo</th><td>Thứ 1</td><td>Thứ 2</td><td>Thứ 3</td><td>Thứ 4</td><td>Thứ 5 trở đi</td></tr>
+    <tr><th>Điểm mỗi món</th><td>20</td><td>40 (×2)</td><td>60 (×3)</td><td>80 (×4)</td><td>100 (×5)</td></tr>
+  </table>
+  <p>Trong lúc combo, dòng chữ “3 COMBO! ×3” và thanh thời gian sẽ hiện ở phía trên màn hình. Cố ý rẽ sang để phá đồ sẽ giúp điểm tăng vọt.</p>
+  <h3>Bạn đã đi được bao xa</h3>
+  <p>Biểu tượng 🚪 ở góc trên bên trái cho biết bạn đang ở phòng nào. Màn hình thua sẽ hiện kiểu như “Đã đến: Phòng tatami (phòng 5)”, và phòng xa nhất được lưu làm kỷ lục (các vòng sau hiện là “vòng 2”).</p>
+  <p>Điểm cao nhất và phòng xa nhất được lưu trong trình duyệt của bạn.</p>
+  <p>Nhạc nền là “Galop Infernal” của Offenbach (điệu can-can) — giai điệu kinh điển cho các cuộc chạy đua trong ngày hội thể thao ở trường học Nhật Bản.</p>
+</section>
+
+<p style="text-align:center"><a class="play" href="index.html?lang=vi">Chơi ngay ▶</a></p>
+</main>
+<footer>Neko Ball</footer>
+</body>
+</html>

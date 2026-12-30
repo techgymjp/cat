@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neko Ball — Come si gioca</title>
+<style>
+  :root {
+    --bg: #f6efe3; --card: #fffaf2; --ink: #3b2a1e; --sub: #7a6553; --accent: #e0812f; --accent-dark: #b5651d;
+    --ok: #2f8a4a; --ng: #c2412d; --line: #ead9c2; --spark: #f5c542;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Yu Gothic", sans-serif; line-height: 1.8; }
+  header { text-align: center; padding: 40px 16px 24px; background: linear-gradient(#3b2a1e, #5a3e2b); color: #fff; }
+  header h1 { margin: 0; font-size: clamp(40px, 10vw, 72px); color: #ffcf6e; text-shadow: 0 4px 0 var(--accent-dark), 0 8px 16px rgba(0,0,0,.4); letter-spacing: .05em; }
+  header p { margin: 8px 0 20px; opacity: .9; }
+  .play { display: inline-block; font-size: 20px; font-weight: bold; padding: 12px 36px; border-radius: 999px; background: #ff9f43; color: #fff; text-decoration: none; box-shadow: 0 5px 0 var(--accent-dark); }
+  .play:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--accent-dark); }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--line); font-size: 14px; position: sticky; top: 0; z-index: 2; }
+  nav a { color: var(--accent-dark); text-decoration: none; }
+  main { max-width: 860px; margin: 0 auto; padding: 8px 16px 60px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin: 22px 0; }
+  h2 { margin: 0 0 10px; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+  h2 .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 17px; }
+  h3 { margin: 18px 0 6px; font-size: 17px; }
+  p { margin: 6px 0; }
+  img.shot { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; margin: 10px 0; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .box { border-radius: 12px; padding: 12px 14px; border: 2px solid var(--line); background: #fff; }
+  .box.ok { border-color: #9fd3ad; background: #f1faf3; }
+  .box.ng { border-color: #efb2a6; background: #fdf2ef; }
+  .box h3 { margin-top: 0; }
+  .ok-t { color: var(--ok); } .ng-t { color: var(--ng); }
+  ul { margin: 6px 0; padding-left: 1.3em; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3e6d3; width: 30%; }
+  kbd { display: inline-block; padding: 0 7px; border: 1px solid #cdb79c; border-bottom-width: 3px; border-radius: 6px; background: #fff; font-family: inherit; font-size: 14px; }
+  .scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .scenes figure { margin: 0; }
+  .scenes img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  .scenes figcaption { font-size: 14px; text-align: center; margin-top: 4px; }
+  .order { font-weight: bold; color: var(--accent-dark); }
+  .rooms { columns: 2 260px; column-gap: 24px; font-size: 14px; }
+  .rooms li { break-inside: avoid; margin-bottom: 4px; }
+  .tip { background: #fff4d6; border-left: 5px solid var(--spark); padding: 8px 12px; border-radius: 8px; margin: 10px 0; }
+  .gimmicks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .gimmicks .box img { width: 100%; border-radius: 8px; display: block; margin-bottom: 8px; }
+  footer { text-align: center; padding: 10px 16px 40px; color: var(--sub); font-size: 13px; }
+  /* ゲームの中で重ねて開いたとき（?embed=1）は、ページ内の「ゲームで遊ぶ」を出さない（上のバーにプレイ・もどるがある） */
+  .embed .play { display: none; }
+  .embed header { padding-top: 20px; }
+  nav .langs { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; font-size: 13px; }
+  /* スマホの細い画面で表がはみ出さないように */
+  @media (max-width: 480px) { th, td { padding: 6px 4px; font-size: 13px; overflow-wrap: anywhere; } }
+</style>
+<script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');</script>
+</head>
+<body>
+<header>
+  <h1>Neko Ball</h1>
+  <p>Come si gioca</p>
+  <a class="play" href="index.html?lang=it">Gioca ora ▶</a>
+</header>
+<nav>
+  <a href="#goal">Obiettivo</a><a href="#control">Comandi</a><a href="#forms">Due forme</a><a href="#break">Da distruggere</a><a href="#out">Game over</a><a href="#ride">Salire sui mobili</a><a href="#door">Gattaiole</a><a href="#scenes">Stanze</a><a href="#gimmick">Sorprese</a><a href="#score">Punteggio</a><!--LANGS--><span class="langs"><a href="howto.html" lang="ja" class="lang">日本語</a><a href="howto-en.html" lang="en" class="lang">English</a><a href="howto-ko.html" lang="ko" class="lang">한국어</a><a href="howto-zh-TW.html" lang="zh-Hant" class="lang">繁體中文</a><a href="howto-es.html" lang="es" class="lang">Español</a><a href="howto-fr.html" lang="fr" class="lang">Français</a><a href="howto-de.html" lang="de" class="lang">Deutsch</a><a href="howto-pt.html" lang="pt" class="lang">Português</a><a href="howto-id.html" lang="id" class="lang">Bahasa Indonesia</a><a href="howto-vi.html" lang="vi" class="lang">Tiếng Việt</a><a href="howto-th.html" lang="th" class="lang">ไทย</a><a href="howto-tr.html" lang="tr" class="lang">Türkçe</a><a href="howto-ru.html" lang="ru" class="lang">Русский</a><a href="howto-ar.html" lang="ar" class="lang">العربية</a></span><script>if(document.documentElement.classList.contains('embed'))document.querySelectorAll('nav a.lang').forEach(a=>a.href+='?embed=1')</script><!--/LANGS-->
+</nav>
+<main>
+
+<section id="goal">
+  <h2><span class="num">1</span>Obiettivo</h2>
+  <p>Un gatto acciambellato come una palla rotola <b>dalla porta d’ingresso sempre più in fondo alla casa</b>.</p>
+  <p>Schiva mobili e animali, <b>distruggi di fila le cose che brillano ✨</b> per fare punti combo e scopri <b>quante stanze riesci a raggiungere</b>!</p>
+  <p>Il gatto rotola in avanti da solo. Più vai lontano, più accelera — e anche la musica si fa più veloce.</p>
+</section>
+
+<section id="control">
+  <h2><span class="num">2</span>Comandi</h2>
+  <table>
+    <tr><th></th><th>Computer</th><th>Smartphone / tablet</th></tr>
+    <tr><th>Muoversi a destra e sinistra</th><td><kbd>←</kbd> <kbd>→</kbd> oppure <kbd>A</kbd> <kbd>D</kbd><br>Trascina il mouse a sinistra o a destra</td><td>Trascina il dito sullo schermo a sinistra o a destra</td></tr>
+    <tr><th>Saltare</th><td><kbd>Spazio</kbd> / <kbd>↑</kbd> / Clic</td><td>Tocca lo schermo</td></tr>
+    <tr><th>Musica on / off</th><td colspan="2">Il pulsante 🔊 in alto a destra</td></tr>
+  </table>
+  <p>Quando salta, il gatto fa “miao!”.</p>
+</section>
+
+<section id="forms">
+  <h2><span class="num">3</span>Le due forme del gatto</h2>
+  <img class="shot" src="img/cats.jpg" alt="Il gatto in forma di gatto (a sinistra) e acciambellato a palla (a destra)" onerror="this.remove()">
+  <div class="cols">
+    <div class="box">
+      <h3>🟠 Palla (sul pavimento)</h3>
+      <p>Quasi sempre il gatto è acciambellato a palla e rotola sul pavimento.</p>
+      <p>Solo la palla può passare attraverso una gattaiola.</p>
+    </div>
+    <div class="box">
+      <h3>🐈 Gatto (in salto o sui mobili)</h3>
+      <p>Quando salta, il gatto si allunga e torna a essere un gatto.</p>
+      <p>Se atterra su un tavolo o una sedia, ci trotterella sopra.</p>
+    </div>
+  </div>
+</section>
+
+<section id="break">
+  <h2><span class="num">4</span>Cose che puoi distruggere ✨</h2>
+  <p>Tutto ciò che <b>scintilla e ha un leggero bagliore alla base</b> si può distruggere, sia da palla che da gatto. <b>20 punti l’una</b>, fino a 100 con le combo.</p>
+  <img class="shot" src="img/breakable.jpg" alt="Un oggetto scintillante che puoi distruggere" onerror="this.remove()">
+  <div class="cols">
+    <div class="box ok">
+      <h3 class="ok-t">Sul pavimento</h3>
+      <ul><li>Piante e vasi di fiori</li><li>Ventilatori</li><li>Robot aspirapolvere (vanno avanti e indietro)</li><li>Bucato (mucchi e cesti)</li><li>Vasi su piedistallo, torri di cubi, lanterne, cesti di palline</li></ul>
+    </div>
+    <div class="box ok">
+      <h3 class="ok-t">Su tavoli e banconi</h3>
+      <ul><li>Vasi e vasetti da fiori</li><li>Bocce per pesci rossi</li><li>Salvadanai</li><li>Piantine in vaso</li><li>Piatti, tazze da tè, teiere, tazzoni, bicchieri, bottiglie, statuine</li></ul>
+    </div>
+  </div>
+  <p class="tip">Per distruggere le cose sopra un tavolo, salta sul tavolo e vai a sbatterci contro.</p>
+</section>
+
+<section id="out">
+  <h2><span class="num">5</span>Se li urti, è game over</h2>
+  <p>Hai una sola vita. Se urti una di queste cose, la partita finisce.</p>
+  <div class="cols">
+    <div class="box ng">
+      <h3 class="ng-t">Mobili e oggetti fissi</h3>
+      <ul>
+        <li>Tavoli, tavolini bassi, kotatsu, divani, letti, tavoli da biliardo e da ping-pong, il pianoforte</li>
+        <li>Sedie e sgabelli</li>
+        <li>Scatoloni, portaombrelli, aspirapolvere, carrelli, bauli, casse</li>
+        <li>Lampade, bracieri, paraventi, mappamondi, leggii, casse audio</li>
+      </ul>
+    </div>
+    <div class="box ng">
+      <h3 class="ng-t">Animali, cose in movimento e muri</h3>
+      <ul>
+        <li>L’aspirapolvere che sfreccia lungo il corridoio</li>
+        <li>Il gattone nel soggiorno giapponese</li>
+        <li>Il cagnone nel salotto</li>
+        <li>Il muro intorno a ogni gattaiola</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ride">
+  <h2><span class="num">6</span>Salire sui mobili</h2>
+  <p>Su tavoli, divani, letti, sedie e mobili simili <b>puoi saltare sopra</b>. Urtarli di lato è game over, ma atterrarci sopra va benissimo.</p>
+  <p>Se il salto è un po’ corto, il gatto si arrampica lo stesso, purché arrivi al bordo.</p>
+  <h3>Mobili che sbarrano la strada</h3>
+  <p>Alcuni mobili occupano tutta la larghezza della stanza, quindi non puoi aggirarli. <b>Saltali.</b></p>
+  <ul><li>Il gradino dell’ingresso</li><li>Un letto messo di traverso</li><li>I banconi della cucina e del bar</li><li>Una libreria bassa, un tavolo da ping-pong di traverso, una fioriera in mattoni, un muro di casse</li></ul>
+</section>
+
+<section id="door">
+  <h2><span class="num">7</span>Le gattaiole portano alla stanza successiva</h2>
+  <img class="shot" src="img/door.jpg" alt="La gattaiola tra due stanze" onerror="this.remove()">
+  <p>Tra una stanza e l’altra c’è un muro, con una <b>gattaiola</b> in fondo a una porta, a una porta scorrevole di carta o a una libreria segreta.</p>
+  <ul>
+    <li>Spostati tu a sinistra o a destra per allinearti con la gattaiola.</li>
+    <li>Attraversala <b>da palla, rasoterra</b>. Se sei ancora in aria, sbatti contro il muro sopra!</li>
+    <li>Se manchi la gattaiola, finisci contro il muro: game over.</li>
+  </ul>
+  <p class="tip">Subito prima e subito dopo una gattaiola non ci sono ostacoli, e le prime tre gattaiole sono più larghe. Prenditi il tempo per allinearti.</p>
+</section>
+
+<section id="scenes">
+  <h2><span class="num">8</span>Ordine delle stanze</h2>
+  <p class="order">Ingresso → Corridoio → Soggiorno giapponese → Veranda → Stanza del tatami → Camera da letto → Cameretta → Studio → Stanza segreta degli hobby → Cucina → Angolo bar → Sala karaoke → Sala biliardo → Sala ping-pong → Sala del camino → Salotto → Sala della musica → Giardino d’inverno → Soffitta → Sala acquario</p>
+  <p>Dopo la Sala acquario (stanza 20) inizia il giro 2, ripartendo dal corridoio. In tutto le stanze sono 20.</p>
+  <ul class="rooms">
+    <li><b>Veranda</b>: porte a vetri che danno sul giardino. Distruggi i bonsai e gli zampironi. Attento alla scacchiera dello shogi.</li>
+    <li><b>Cameretta</b>: pavimento colorato e letti a castello. Distruggi le torri di cubi. Attento al cavallo a dondolo e alla cesta dei giocattoli.</li>
+    <li><b>Studio</b>: librerie dappertutto. Una libreria bassa sbarra la strada. Attento alle pile di libri.</li>
+    <li><b>Stanza segreta degli hobby</b>: ci si entra da una libreria segreta nello studio. Distruggi le statuine. Sali sul plastico del trenino.</li>
+    <li><b>Angolo bar</b>: il bancone sbarra la strada. Distruggi bicchieri e bottiglie. Attento agli sgabelli da bar.</li>
+    <li><b>Sala karaoke</b>: una palla stroboscopica e un maxischermo. Distruggi tamburelli e maracas. Attento alle aste dei microfoni e alle casse.</li>
+    <li><b>Sala biliardo</b>: sali sul tavolo da biliardo e distruggi le palle. Attento ai portastecche.</li>
+    <li><b>Sala ping-pong</b>: sali sul tavolo (uno messo di traverso sbarra la strada). Distruggi i cesti di palline.</li>
+    <li><b>Sala del camino</b>: pareti in mattoni e un camino acceso. Distruggi lanterne e statuine. Attento alle cataste di legna e alle sedie a dondolo.</li>
+    <li><b>Sala della musica</b>: sali sul pianoforte a coda. Distruggi i metronomi. Attento ai leggii e alle custodie da violoncello.</li>
+    <li><b>Giardino d’inverno</b>: una veranda tutta in vetro. Distruggi vasi e annaffiatoi. Una fioriera in mattoni sbarra la strada.</li>
+    <li><b>Soffitta</b>: tetto spiovente e travi. Distruggi le lanterne. Attento ai vecchi bauli, alle casse e al cavallo a dondolo.</li>
+    <li><b>Sala acquario</b> (stanza 20): grandi vasche piene di pesci e una luce blu. Distruggi bocce per pesci rossi, piccoli acquari, mangime e coralli. Cammina sui coperchi delle vasche. Attento alle colonne di bolle.</li>
+  </ul>
+  <div class="scenes">
+    <figure><img src="img/scene_genkan.jpg" alt="Ingresso" onerror="this.parentNode.remove()"><figcaption>Ingresso</figcaption></figure>
+    <figure><img src="img/scene_rouka.jpg" alt="Corridoio" onerror="this.parentNode.remove()"><figcaption>Corridoio</figcaption></figure>
+    <figure><img src="img/scene_chanoma.jpg" alt="Soggiorno giapponese" onerror="this.parentNode.remove()"><figcaption>Soggiorno giapponese</figcaption></figure>
+    <figure><img src="img/scene_washitsu.jpg" alt="Stanza del tatami" onerror="this.parentNode.remove()"><figcaption>Stanza del tatami</figcaption></figure>
+    <figure><img src="img/scene_yoshitsu.jpg" alt="Camera da letto" onerror="this.parentNode.remove()"><figcaption>Camera da letto</figcaption></figure>
+    <figure><img src="img/scene_kitchen.jpg" alt="Cucina" onerror="this.parentNode.remove()"><figcaption>Cucina</figcaption></figure>
+    <figure><img src="img/scene_oosetsu.jpg" alt="Salotto" onerror="this.parentNode.remove()"><figcaption>Salotto</figcaption></figure>
+  </div>
+</section>
+
+<section id="gimmick">
+  <h2><span class="num">9</span>Sorprese nelle stanze</h2>
+  <div class="gimmicks">
+    <div class="box">
+      <img src="img/gm_vacuum.jpg" alt="Un aspirapolvere che ti viene addosso" onerror="this.remove()">
+      <h3>Corridoio: l’aspirapolvere alla carica</h3>
+      <p>Ti punta dritto addosso. Al primo giro va solo dritto; dal giro 2 ti segue anche a destra e a sinistra. Schivalo o saltalo.</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_cat.jpg" alt="Un grosso gatto tigrato che dorme su un cuscino" onerror="this.remove()">
+      <h3>Soggiorno giapponese: il gattone addormentato</h3>
+      <p>Se gli passi accanto rotolando, si sveglia soffiando, col pelo ritto, e diventa più grosso. Se lo salti in silenzio, continua a dormire.</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_puddle.jpg" alt="Un pavimento bagnato" onerror="this.remove()">
+      <h3>Cucina: il pavimento bagnato</h3>
+      <p>Se rotoli sull’acqua versata, scivoli di lato e per un attimo perdi il controllo. Occhio a cosa ti aspetta dall’altra parte!</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_dog.jpg" alt="Un grosso cane che dorme sul tappeto" onerror="this.remove()">
+      <h3>Salotto: il cagnone addormentato</h3>
+      <p>Dorme lungo un lato della stanza. Se lo urti, è game over. Se lo salti, abbaia: “Bau!”</p>
+    </div>
+  </div>
+</section>
+
+<section id="score">
+  <h2><span class="num">10</span>Punteggio</h2>
+  <p><b>Punteggio = distanza percorsa (m) + punti per gli oggetti distrutti</b></p>
+  <h3>Combo</h3>
+  <p>Distruggi l’oggetto successivo <b>entro 2,5 secondi</b> per tenere viva la combo e far salire il moltiplicatore.</p>
+  <table>
+    <tr><th>Combo</th><td>1°</td><td>2°</td><td>3°</td><td>4°</td><td>Dal 5° in poi</td></tr>
+    <tr><th>Punti per oggetto</th><td>20</td><td>40 (×2)</td><td>60 (×3)</td><td>80 (×4)</td><td>100 (×5)</td></tr>
+  </table>
+  <p>Durante una combo, in cima allo schermo compaiono “3 COMBO! ×3” e una barra del tempo. Fare una deviazione per distruggere qualcosa rende parecchio, e in fretta.</p>
+  <h3>Fin dove sei arrivato</h3>
+  <p>La 🚪 in alto a sinistra indica in che stanza ti trovi. La schermata di game over mostra qualcosa come “Arrivato a: Stanza del tatami (stanza 5)”, e la stanza più lontana viene salvata come record (i giri successivi compaiono come “giro 2”).</p>
+  <p>Il tuo punteggio migliore e la stanza più lontana vengono salvati nel browser.</p>
+  <p>La musica è il “Galop infernal” di Offenbach (il can-can), il brano classico delle corse alle feste sportive delle scuole giapponesi.</p>
+</section>
+
+<p style="text-align:center"><a class="play" href="index.html?lang=it">Gioca ora ▶</a></p>
+</main>
+<footer>Neko Ball</footer>
+</body>
+</html>

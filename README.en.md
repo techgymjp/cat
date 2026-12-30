@@ -29,7 +29,7 @@ Score = distance traveled + points for smashed items (20 each; smash the next on
 
 The room you reach (room number and lap) is recorded, and your farthest room is shown on the title screen.
 
-The game picks Japanese or English from your browser language. Switch with the button on the title screen, or add `?lang=en` / `?lang=ja` to the URL.
+The game is available in 15 languages (Japanese, English, Korean, Traditional Chinese, Spanish, French, German, Italian, Portuguese, Indonesian, Vietnamese, Thai, Turkish, Russian and Arabic). It picks one from your device language (English for any other language). Switch with the menu on the title screen, or add `?lang=ko`, `?lang=fr` and so on to the URL.
 
 ## Android app
 Built with Capacitor 8 (package name `jp.techgym.cat`). All game files are bundled, so it plays offline.
@@ -63,6 +63,6 @@ Requires Playwright (the `playwright` npm package and Chromium).
 - `js/cat.js` — the cats (orange tabby and brown tabby)
 - `js/bgm.js` — music (Offenbach’s “Galop Infernal”)
 - `js/textures.js` — generated floor and wall textures
-- `js/i18n.js` — Japanese and English text
-- `howto.html` / `howto-en.html` — how-to-play pages
+- `js/i18n.js` — language switching; `js/lang/<code>.js` — the text for each language
+- `howto.html` (Japanese) / `howto-<code>.html` — how-to-play pages
 - `tools/simulate.js` — skill simulation

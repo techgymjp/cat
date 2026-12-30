@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neko Ball — วิธีเล่น</title>
+<style>
+  :root {
+    --bg: #f6efe3; --card: #fffaf2; --ink: #3b2a1e; --sub: #7a6553; --accent: #e0812f; --accent-dark: #b5651d;
+    --ok: #2f8a4a; --ng: #c2412d; --line: #ead9c2; --spark: #f5c542;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Noto Sans Thai", "Leelawadee UI", "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Yu Gothic", sans-serif; line-height: 1.8; }
+  header { text-align: center; padding: 40px 16px 24px; background: linear-gradient(#3b2a1e, #5a3e2b); color: #fff; }
+  header h1 { margin: 0; font-size: clamp(40px, 10vw, 72px); color: #ffcf6e; text-shadow: 0 4px 0 var(--accent-dark), 0 8px 16px rgba(0,0,0,.4); letter-spacing: .05em; }
+  header p { margin: 8px 0 20px; opacity: .9; }
+  .play { display: inline-block; font-size: 20px; font-weight: bold; padding: 12px 36px; border-radius: 999px; background: #ff9f43; color: #fff; text-decoration: none; box-shadow: 0 5px 0 var(--accent-dark); }
+  .play:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--accent-dark); }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--line); font-size: 14px; position: sticky; top: 0; z-index: 2; }
+  nav a { color: var(--accent-dark); text-decoration: none; }
+  main { max-width: 860px; margin: 0 auto; padding: 8px 16px 60px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin: 22px 0; }
+  h2 { margin: 0 0 10px; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+  h2 .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 17px; }
+  h3 { margin: 18px 0 6px; font-size: 17px; }
+  p { margin: 6px 0; }
+  img.shot { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; margin: 10px 0; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .box { border-radius: 12px; padding: 12px 14px; border: 2px solid var(--line); background: #fff; }
+  .box.ok { border-color: #9fd3ad; background: #f1faf3; }
+  .box.ng { border-color: #efb2a6; background: #fdf2ef; }
+  .box h3 { margin-top: 0; }
+  .ok-t { color: var(--ok); } .ng-t { color: var(--ng); }
+  ul { margin: 6px 0; padding-left: 1.3em; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3e6d3; width: 30%; }
+  kbd { display: inline-block; padding: 0 7px; border: 1px solid #cdb79c; border-bottom-width: 3px; border-radius: 6px; background: #fff; font-family: inherit; font-size: 14px; }
+  .scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .scenes figure { margin: 0; }
+  .scenes img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  .scenes figcaption { font-size: 14px; text-align: center; margin-top: 4px; }
+  .order { font-weight: bold; color: var(--accent-dark); }
+  .rooms { columns: 2 260px; column-gap: 24px; font-size: 14px; }
+  .rooms li { break-inside: avoid; margin-bottom: 4px; }
+  .tip { background: #fff4d6; border-left: 5px solid var(--spark); padding: 8px 12px; border-radius: 8px; margin: 10px 0; }
+  .gimmicks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .gimmicks .box img { width: 100%; border-radius: 8px; display: block; margin-bottom: 8px; }
+  footer { text-align: center; padding: 10px 16px 40px; color: var(--sub); font-size: 13px; }
+  /* ゲームの中で重ねて開いたとき（?embed=1）は、ページ内の「ゲームで遊ぶ」を出さない（上のバーにプレイ・もどるがある） */
+  .embed .play { display: none; }
+  .embed header { padding-top: 20px; }
+  nav .langs { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; font-size: 13px; }
+  /* スマホの細い画面で表がはみ出さないように */
+  @media (max-width: 480px) { th, td { padding: 6px 4px; font-size: 13px; overflow-wrap: anywhere; } }
+</style>
+<script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');</script>
+</head>
+<body>
+<header>
+  <h1>Neko Ball</h1>
+  <p>วิธีเล่น</p>
+  <a class="play" href="index.html?lang=th">เล่นเกม ▶</a>
+</header>
+<nav>
+  <a href="#goal">เป้าหมาย</a><a href="#control">การควบคุม</a><a href="#forms">สองร่าง</a><a href="#break">ของที่ชนพังได้</a><a href="#out">ชนแล้วออก</a><a href="#ride">ปีนเฟอร์นิเจอร์</a><a href="#door">ประตูแมว</a><a href="#scenes">ลำดับห้อง</a><a href="#gimmick">ลูกเล่นในห้อง</a><a href="#score">คะแนน</a><!--LANGS--><span class="langs"><a href="howto.html" lang="ja" class="lang">日本語</a><a href="howto-en.html" lang="en" class="lang">English</a><a href="howto-ko.html" lang="ko" class="lang">한국어</a><a href="howto-zh-TW.html" lang="zh-Hant" class="lang">繁體中文</a><a href="howto-es.html" lang="es" class="lang">Español</a><a href="howto-fr.html" lang="fr" class="lang">Français</a><a href="howto-de.html" lang="de" class="lang">Deutsch</a><a href="howto-it.html" lang="it" class="lang">Italiano</a><a href="howto-pt.html" lang="pt" class="lang">Português</a><a href="howto-id.html" lang="id" class="lang">Bahasa Indonesia</a><a href="howto-vi.html" lang="vi" class="lang">Tiếng Việt</a><a href="howto-tr.html" lang="tr" class="lang">Türkçe</a><a href="howto-ru.html" lang="ru" class="lang">Русский</a><a href="howto-ar.html" lang="ar" class="lang">العربية</a></span><script>if(document.documentElement.classList.contains('embed'))document.querySelectorAll('nav a.lang').forEach(a=>a.href+='?embed=1')</script><!--/LANGS-->
+</nav>
+<main>
+
+<section id="goal">
+  <h2><span class="num">1</span>เป้าหมาย</h2>
+  <p>แมวที่ขดตัวกลมเป็นลูกบอลจะกลิ้ง<b>จากประตูหน้าบ้านลึกเข้าไปในบ้านเรื่อยๆ</b></p>
+  <p>หลบเฟอร์นิเจอร์และสัตว์ <b>ชนของที่วิบวับ ✨ ให้พังต่อเนื่อง</b> เพื่อเก็บคะแนนคอมโบ แล้วลองดูว่า<b>จะไปได้ถึงห้องที่เท่าไร</b>!</p>
+  <p>แมวจะกลิ้งไปข้างหน้าเอง ยิ่งไปไกลยิ่งเร็วขึ้น และเพลงก็จะเร็วขึ้นด้วย</p>
+</section>
+
+<section id="control">
+  <h2><span class="num">2</span>การควบคุม</h2>
+  <table>
+    <tr><th></th><th>คอมพิวเตอร์</th><th>มือถือ / แท็บเล็ต</th></tr>
+    <tr><th>เลี้ยวซ้าย / ขวา</th><td><kbd>←</kbd> <kbd>→</kbd> หรือ <kbd>A</kbd> <kbd>D</kbd><br>ลากเมาส์ไปซ้ายหรือขวา</td><td>ลากนิ้วบนหน้าจอไปซ้ายหรือขวา</td></tr>
+    <tr><th>กระโดด</th><td><kbd>Space</kbd> / <kbd>↑</kbd> / คลิก</td><td>แตะหน้าจอ</td></tr>
+    <tr><th>เปิด / ปิดเพลง</th><td colspan="2">ปุ่ม 🔊 ที่มุมขวาบน</td></tr>
+  </table>
+  <p>ตอนกระโดด แมวจะร้อง “เมี้ยว!”</p>
+</section>
+
+<section id="forms">
+  <h2><span class="num">3</span>สองร่างของแมว</h2>
+  <img class="shot" src="img/cats.jpg" alt="ร่างแมว (ซ้าย) และร่างลูกบอลที่ขดตัวกลม (ขวา)" onerror="this.remove()">
+  <div class="cols">
+    <div class="box">
+      <h3>🟠 ลูกบอล (บนพื้น)</h3>
+      <p>ปกติแมวจะขดตัวเป็นลูกบอล กลิ้งไปตามพื้น</p>
+      <p>ต้องเป็นร่างลูกบอลเท่านั้นถึงจะลอดประตูแมวได้</p>
+    </div>
+    <div class="box">
+      <h3>🐈 แมว (ตอนกระโดดหรืออยู่บนเฟอร์นิเจอร์)</h3>
+      <p>พอกระโดด แมวจะยืดตัวออกและกลับเป็นร่างแมว</p>
+      <p>ถ้าลงบนโต๊ะหรือเก้าอี้ ก็จะเดินต๊อกๆ ไปบนนั้น</p>
+    </div>
+  </div>
+</section>
+
+<section id="break">
+  <h2><span class="num">4</span>ของที่ชนพังได้ ✨</h2>
+  <p>ของที่<b>ส่องประกายวิบวับและมีแสงนวลๆ อยู่ที่ฐาน</b> ชนพังได้ทั้งตอนเป็นลูกบอลและตอนเป็นแมว <b>ชิ้นละ 20 คะแนน</b> ถ้าต่อคอมโบได้สูงสุด 100 คะแนน</p>
+  <img class="shot" src="img/breakable.jpg" alt="ของวิบวับที่ชนพังได้" onerror="this.remove()">
+  <div class="cols">
+    <div class="box ok">
+      <h3 class="ok-t">ของบนพื้น</h3>
+      <ul><li>ต้นไม้ในกระถาง กระถางดอกไม้</li><li>พัดลม</li><li>หุ่นยนต์ดูดฝุ่น (วิ่งไปมาซ้ายขวา)</li><li>ผ้าที่รอซัก (กองผ้า ตะกร้าผ้า)</li><li>แจกันบนแท่น หอคอยตัวต่อ โคมไฟ ตะกร้าลูกบอล</li></ul>
+    </div>
+    <div class="box ok">
+      <h3 class="ok-t">ของบนโต๊ะและเคาน์เตอร์</h3>
+      <ul><li>แจกัน แจกันดอกไม้เล็ก</li><li>โหลปลาทอง</li><li>กระปุกออมสินหมู</li><li>กระถางต้นไม้เล็ก</li><li>จาน ถ้วยชา กาน้ำชา แก้วมัค แก้วน้ำ ขวด ฟิกเกอร์</li></ul>
+    </div>
+  </div>
+  <p class="tip">ของบนโต๊ะ ให้กระโดดขึ้นโต๊ะแล้วเดินไปชนให้พัง</p>
+</section>
+
+<section id="out">
+  <h2><span class="num">5</span>ชนแล้วออกทันที</h2>
+  <p>มีชีวิตเดียวเท่านั้น ถ้าชนสิ่งเหล่านี้ เกมจะจบทันที</p>
+  <div class="cols">
+    <div class="box ng">
+      <h3 class="ng-t">เฟอร์นิเจอร์และของที่ตั้งอยู่กับที่</h3>
+      <ul>
+        <li>โต๊ะ โต๊ะเตี้ย โคทัตสึ โซฟา เตียง โต๊ะบิลเลียด โต๊ะปิงปอง เปียโน</li>
+        <li>เก้าอี้ สตูล</li>
+        <li>กล่องกระดาษ ที่เสียบร่ม เครื่องดูดฝุ่น รถเข็น หีบเดินทาง ลังไม้</li>
+        <li>โคมไฟตั้งพื้น เตาถ่าน ฉากกั้น ลูกโลก ขาตั้งโน้ต ลำโพง</li>
+      </ul>
+    </div>
+    <div class="box ng">
+      <h3 class="ng-t">สัตว์ ของที่เคลื่อนที่ และกำแพง</h3>
+      <ul>
+        <li>เครื่องดูดฝุ่นที่พุ่งมาตามทางเดิน</li>
+        <li>แมวรุ่นพี่ในห้องนั่งเล่นญี่ปุ่น</li>
+        <li>หมาตัวใหญ่ในห้องรับแขก</li>
+        <li>กำแพงรอบประตูแมว</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ride">
+  <h2><span class="num">6</span>ปีนขึ้นเฟอร์นิเจอร์</h2>
+  <p>โต๊ะ โซฟา เตียง เก้าอี้ และเฟอร์นิเจอร์อื่นๆ <b>กระโดดขึ้นไปได้</b> ชนจากด้านข้างจะออก แต่ถ้าลงจากด้านบนไม่เป็นไร</p>
+  <p>ถึงจะกระโดดไม่ถึงนิดหน่อย ขอแค่แตะขอบได้ แมวก็จะตะกายขึ้นไปเอง</p>
+  <h3>เฟอร์นิเจอร์ที่ขวางทาง</h3>
+  <p>เฟอร์นิเจอร์บางชิ้นวางขวางเต็มห้อง อ้อมไม่ได้ <b>ต้องกระโดดข้ามไป</b></p>
+  <ul><li>ขั้นบันไดที่โถงทางเข้า</li><li>เตียงที่วางขวาง</li><li>เคาน์เตอร์ครัว เคาน์เตอร์บาร์</li><li>ชั้นหนังสือเตี้ย โต๊ะปิงปองที่วางขวาง กระบะต้นไม้ก่ออิฐ กำแพงลังไม้</li></ul>
+</section>
+
+<section id="door">
+  <h2><span class="num">7</span>ลอดประตูแมวไปห้องถัดไป</h2>
+  <img class="shot" src="img/door.jpg" alt="ประตูแมวระหว่างห้อง" onerror="this.remove()">
+  <p>ระหว่างห้องจะมีกำแพงกั้น และมี<b>ประตูแมว</b>อยู่ด้านล่างของประตู ประตูบานเลื่อนกระดาษ หรือชั้นหนังสือลับ</p>
+  <ul>
+    <li>เลี้ยวซ้ายขวาเองเพื่อเล็งให้ตรงประตูแมว</li>
+    <li>ต้อง<b>เป็นลูกบอลและกลิ้งอยู่บนพื้น</b> ถ้ายังลอยอยู่กลางอากาศ จะชนกำแพงด้านบนดังโป๊ก!</li>
+    <li>ถ้าพลาดประตูแมว จะชนกำแพงและออกทันที</li>
+  </ul>
+  <p class="tip">ช่วงก่อนและหลังประตูแมวไม่มีสิ่งกีดขวาง และประตูแมวสามบานแรกจะกว้างกว่า ค่อยๆ เล็งได้เลย</p>
+</section>
+
+<section id="scenes">
+  <h2><span class="num">8</span>ลำดับห้อง</h2>
+  <p class="order">โถงทางเข้า → ทางเดิน → ห้องนั่งเล่นญี่ปุ่น → ระเบียงไม้ → ห้องเสื่อทาทามิ → ห้องนอน → ห้องเด็ก → ห้องหนังสือ → ห้องงานอดิเรกลับ → ห้องครัว → บาร์ในบ้าน → ห้องคาราโอเกะ → ห้องบิลเลียด → ห้องปิงปอง → ห้องเตาผิงอิฐ → ห้องรับแขก → ห้องดนตรี → สวนในร่ม → ห้องใต้หลังคา → ห้องตู้ปลา</p>
+  <p>หลังห้องตู้ปลา (ห้องที่ 20) จะเริ่มรอบที่ 2 จากทางเดิน มีทั้งหมด 20 ห้อง</p>
+  <ul class="rooms">
+    <li><b>ระเบียงไม้</b>: ประตูกระจกที่เปิดออกสู่สวน ชนบอนไซและยาจุดกันยุงให้พัง ระวังกระดานโชงิ</li>
+    <li><b>ห้องเด็ก</b>: พื้นสีสันสดใสและเตียงสองชั้น ชนหอคอยตัวต่อให้พัง ระวังม้าโยกและกล่องของเล่น</li>
+    <li><b>ห้องหนังสือ</b>: ชั้นหนังสือเต็มไปหมด ชั้นหนังสือเตี้ยขวางทางอยู่ ระวังกองหนังสือ</li>
+    <li><b>ห้องงานอดิเรกลับ</b>: เข้าทางประตูชั้นหนังสือลับในห้องหนังสือ ชนฟิกเกอร์ให้พัง ขึ้นไปบนรถไฟจำลองได้</li>
+    <li><b>บาร์ในบ้าน</b>: เคาน์เตอร์บาร์ขวางทางอยู่ ชนแก้วและขวดให้พัง ระวังเก้าอี้บาร์</li>
+    <li><b>ห้องคาราโอเกะ</b>: ลูกบอลกระจกดิสโก้และจอใหญ่ ชนแทมบูรีนและมาราคัสให้พัง ระวังขาตั้งไมค์และลำโพง</li>
+    <li><b>ห้องบิลเลียด</b>: ขึ้นไปบนโต๊ะบิลเลียดแล้วชนลูกบิลเลียดให้กระจาย ระวังที่วางไม้คิว</li>
+    <li><b>ห้องปิงปอง</b>: ขึ้นไปบนโต๊ะปิงปองได้ (โต๊ะที่วางขวางจะกั้นทาง) ชนตะกร้าลูกปิงปองให้พัง</li>
+    <li><b>ห้องเตาผิงอิฐ</b>: กำแพงอิฐและเตาผิงที่ไฟลุกโชน ชนโคมไฟและของตกแต่งให้พัง ระวังกองฟืนและเก้าอี้โยก</li>
+    <li><b>ห้องดนตรี</b>: ขึ้นไปบนแกรนด์เปียโนได้ ชนเมโทรนอมให้พัง ระวังขาตั้งโน้ตและกล่องเชลโล</li>
+    <li><b>สวนในร่ม</b>: ห้องกระจกรับแสงแดด ชนกระถางดอกไม้และบัวรดน้ำให้พัง กระบะต้นไม้ก่ออิฐขวางทางอยู่</li>
+    <li><b>ห้องใต้หลังคา</b>: หลังคาลาดเอียงและคานไม้ ชนโคมไฟให้พัง ระวังหีบเก่า ลังไม้ และม้าโยก</li>
+    <li><b>ห้องตู้ปลา</b> (ห้องที่ 20): ตู้ปลาใหญ่ที่มีปลาว่ายไปมาและแสงสีฟ้า ชนโหลปลาทอง ตู้ปลาเล็ก อาหารปลา และปะการังให้พัง เดินบนฝาตู้ปลาได้ ระวังเสาฟองอากาศ</li>
+  </ul>
+  <div class="scenes">
+    <figure><img src="img/scene_genkan.jpg" alt="โถงทางเข้า" onerror="this.parentNode.remove()"><figcaption>โถงทางเข้า</figcaption></figure>
+    <figure><img src="img/scene_rouka.jpg" alt="ทางเดิน" onerror="this.parentNode.remove()"><figcaption>ทางเดิน</figcaption></figure>
+    <figure><img src="img/scene_chanoma.jpg" alt="ห้องนั่งเล่นญี่ปุ่น" onerror="this.parentNode.remove()"><figcaption>ห้องนั่งเล่นญี่ปุ่น</figcaption></figure>
+    <figure><img src="img/scene_washitsu.jpg" alt="ห้องเสื่อทาทามิ" onerror="this.parentNode.remove()"><figcaption>ห้องเสื่อทาทามิ</figcaption></figure>
+    <figure><img src="img/scene_yoshitsu.jpg" alt="ห้องนอน" onerror="this.parentNode.remove()"><figcaption>ห้องนอน</figcaption></figure>
+    <figure><img src="img/scene_kitchen.jpg" alt="ห้องครัว" onerror="this.parentNode.remove()"><figcaption>ห้องครัว</figcaption></figure>
+    <figure><img src="img/scene_oosetsu.jpg" alt="ห้องรับแขก" onerror="this.parentNode.remove()"><figcaption>ห้องรับแขก</figcaption></figure>
+  </div>
+</section>
+
+<section id="gimmick">
+  <h2><span class="num">9</span>ลูกเล่นในห้อง</h2>
+  <div class="gimmicks">
+    <div class="box">
+      <img src="img/gm_vacuum.jpg" alt="เครื่องดูดฝุ่นที่พุ่งเข้ามา" onerror="this.remove()">
+      <h3>ทางเดิน: เครื่องดูดฝุ่นพุ่งชน</h3>
+      <p>พุ่งตรงเข้ามาหาเรา รอบแรกจะมาตรงๆ อย่างเดียว แต่ตั้งแต่รอบที่ 2 จะตามซ้ายขวาด้วย หลบหรือกระโดดข้ามไปเลย</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_cat.jpg" alt="แมวลายตัวใหญ่นอนหลับบนเบาะ" onerror="this.remove()">
+      <h3>ห้องนั่งเล่นญี่ปุ่น: แมวรุ่นพี่ที่หลับอยู่</h3>
+      <p>ถ้ากลิ้งผ่านข้างๆ ในร่างลูกบอล มันจะตื่นมาขู่ฟ่อ ขนตั้งชัน และตัวใหญ่ขึ้น ถ้ากระโดดข้ามไปเงียบๆ มันจะหลับต่อ</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_puddle.jpg" alt="พื้นเปียกน้ำ" onerror="this.remove()">
+      <h3>ห้องครัว: พื้นเปียก</h3>
+      <p>ถ้ากลิ้งผ่านน้ำที่หก จะไถลไปด้านข้างและบังคับไม่ได้ชั่วครู่ ระวังของที่รออยู่ตรงที่ไถลไป!</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_dog.jpg" alt="หมาตัวใหญ่นอนหลับบนพรม" onerror="this.remove()">
+      <h3>ห้องรับแขก: หมาตัวใหญ่ที่หลับอยู่</h3>
+      <p>นอนยาวอยู่ด้านหนึ่งของห้อง ชนแล้วออกทันที ถ้ากระโดดข้าม มันจะเห่า “โฮ่ง!”</p>
+    </div>
+  </div>
+</section>
+
+<section id="score">
+  <h2><span class="num">10</span>คะแนน</h2>
+  <p><b>คะแนน = ระยะทางที่ไป (ม.) + คะแนนของที่ชนพัง</b></p>
+  <h3>คอมโบ</h3>
+  <p>ชนของชิ้นต่อไปให้พัง<b>ภายใน 2.5 วินาที</b> คอมโบจะต่อเนื่องและตัวคูณจะเพิ่มขึ้น</p>
+  <table>
+    <tr><th>คอมโบ</th><td>ชิ้นที่ 1</td><td>ชิ้นที่ 2</td><td>ชิ้นที่ 3</td><td>ชิ้นที่ 4</td><td>ชิ้นที่ 5 ขึ้นไป</td></tr>
+    <tr><th>คะแนนต่อชิ้น</th><td>20</td><td>40 (×2)</td><td>60 (×3)</td><td>80 (×4)</td><td>100 (×5)</td></tr>
+  </table>
+  <p>ระหว่างคอมโบ ด้านบนของจอจะแสดง “3 COMBO! ×3” พร้อมแถบเวลา อ้อมไปชนของให้พังคุ้มมาก คะแนนพุ่งเร็วสุดๆ</p>
+  <h3>ไปได้ไกลแค่ไหน</h3>
+  <p>🚪 ที่มุมซ้ายบนจะบอกว่าตอนนี้อยู่ห้องไหน หน้าจอจบเกมจะแสดงเช่น “ไปถึง: ห้องเสื่อทาทามิ (ห้องที่ 5)” และห้องที่ไปได้ไกลที่สุดจะถูกบันทึกเป็นสถิติ (รอบถัดไปจะแสดงเป็น “รอบที่ 2”)</p>
+  <p>คะแนนสูงสุดและห้องที่ไปได้ไกลที่สุดจะบันทึกไว้ในเบราว์เซอร์</p>
+  <p>เพลงประกอบคือ “Galop Infernal” (เพลงแคนแคน) ของออฟเฟนบาค ซึ่งเป็นเพลงประจำการแข่งวิ่งในงานกีฬาสีของโรงเรียนญี่ปุ่น</p>
+</section>
+
+<p style="text-align:center"><a class="play" href="index.html?lang=th">เล่นเกม ▶</a></p>
+</main>
+<footer>Neko Ball</footer>
+</body>
+</html>

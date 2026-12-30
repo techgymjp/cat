@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neko Ball — طريقة اللعب</title>
+<style>
+  :root {
+    --bg: #f6efe3; --card: #fffaf2; --ink: #3b2a1e; --sub: #7a6553; --accent: #e0812f; --accent-dark: #b5651d;
+    --ok: #2f8a4a; --ng: #c2412d; --line: #ead9c2; --spark: #f5c542;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Noto Sans Arabic", "Segoe UI", "Tahoma", "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Yu Gothic", sans-serif; line-height: 1.8; }
+  header { text-align: center; padding: 40px 16px 24px; background: linear-gradient(#3b2a1e, #5a3e2b); color: #fff; }
+  header h1 { margin: 0; font-size: clamp(40px, 10vw, 72px); color: #ffcf6e; text-shadow: 0 4px 0 var(--accent-dark), 0 8px 16px rgba(0,0,0,.4); letter-spacing: .05em; }
+  header p { margin: 8px 0 20px; opacity: .9; }
+  .play { display: inline-block; font-size: 20px; font-weight: bold; padding: 12px 36px; border-radius: 999px; background: #ff9f43; color: #fff; text-decoration: none; box-shadow: 0 5px 0 var(--accent-dark); }
+  .play:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--accent-dark); }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--line); font-size: 14px; position: sticky; top: 0; z-index: 2; }
+  nav a { color: var(--accent-dark); text-decoration: none; }
+  main { max-width: 860px; margin: 0 auto; padding: 8px 16px 60px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin: 22px 0; }
+  h2 { margin: 0 0 10px; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+  h2 .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 17px; }
+  h3 { margin: 18px 0 6px; font-size: 17px; }
+  p { margin: 6px 0; }
+  img.shot { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; margin: 10px 0; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .box { border-radius: 12px; padding: 12px 14px; border: 2px solid var(--line); background: #fff; }
+  .box.ok { border-color: #9fd3ad; background: #f1faf3; }
+  .box.ng { border-color: #efb2a6; background: #fdf2ef; }
+  .box h3 { margin-top: 0; }
+  .ok-t { color: var(--ok); } .ng-t { color: var(--ng); }
+  ul { margin: 6px 0; padding-inline-start: 1.3em; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: start; vertical-align: top; }
+  th { background: #f3e6d3; width: 30%; }
+  kbd { display: inline-block; padding: 0 7px; border: 1px solid #cdb79c; border-bottom-width: 3px; border-radius: 6px; background: #fff; font-family: inherit; font-size: 14px; }
+  .scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .scenes figure { margin: 0; }
+  .scenes img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  .scenes figcaption { font-size: 14px; text-align: center; margin-top: 4px; }
+  .order { font-weight: bold; color: var(--accent-dark); }
+  .rooms { columns: 2 260px; column-gap: 24px; font-size: 14px; }
+  .rooms li { break-inside: avoid; margin-bottom: 4px; }
+  .tip { background: #fff4d6; border-inline-start: 5px solid var(--spark); padding: 8px 12px; border-radius: 8px; margin: 10px 0; }
+  .gimmicks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .gimmicks .box img { width: 100%; border-radius: 8px; display: block; margin-bottom: 8px; }
+  footer { text-align: center; padding: 10px 16px 40px; color: var(--sub); font-size: 13px; }
+  /* ゲームの中で重ねて開いたとき（?embed=1）は、ページ内の「ゲームで遊ぶ」を出さない（上のバーにプレイ・もどるがある） */
+  .embed .play { display: none; }
+  .embed header { padding-top: 20px; }
+  nav .langs { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; font-size: 13px; }
+  /* スマホの細い画面で表がはみ出さないように */
+  @media (max-width: 480px) { th, td { padding: 6px 4px; font-size: 13px; overflow-wrap: anywhere; } }
+</style>
+<script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');</script>
+</head>
+<body>
+<header>
+  <h1>Neko Ball</h1>
+  <p>طريقة اللعب</p>
+  <a class="play" href="index.html?lang=ar">العب الآن ▶</a>
+</header>
+<nav>
+  <a href="#goal">الهدف</a><a href="#control">التحكم</a><a href="#forms">الشكلان</a><a href="#break">ما يُحطَّم</a><a href="#out">متى تخسر</a><a href="#ride">التسلق</a><a href="#door">أبواب القطط</a><a href="#scenes">الغرف</a><a href="#gimmick">المفاجآت</a><a href="#score">النقاط</a><!--LANGS--><span class="langs"><a href="howto.html" lang="ja" class="lang">日本語</a><a href="howto-en.html" lang="en" class="lang">English</a><a href="howto-ko.html" lang="ko" class="lang">한국어</a><a href="howto-zh-TW.html" lang="zh-Hant" class="lang">繁體中文</a><a href="howto-es.html" lang="es" class="lang">Español</a><a href="howto-fr.html" lang="fr" class="lang">Français</a><a href="howto-de.html" lang="de" class="lang">Deutsch</a><a href="howto-it.html" lang="it" class="lang">Italiano</a><a href="howto-pt.html" lang="pt" class="lang">Português</a><a href="howto-id.html" lang="id" class="lang">Bahasa Indonesia</a><a href="howto-vi.html" lang="vi" class="lang">Tiếng Việt</a><a href="howto-th.html" lang="th" class="lang">ไทย</a><a href="howto-tr.html" lang="tr" class="lang">Türkçe</a><a href="howto-ru.html" lang="ru" class="lang">Русский</a></span><script>if(document.documentElement.classList.contains('embed'))document.querySelectorAll('nav a.lang').forEach(a=>a.href+='?embed=1')</script><!--/LANGS-->
+</nav>
+<main>
+
+<section id="goal">
+  <h2><span class="num">1</span>الهدف</h2>
+  <p>قطّ ملتفّ على نفسه ككرة يتدحرج <b>من الباب الأمامي إلى أعماق البيت شيئًا فشيئًا</b>.</p>
+  <p>تفادَ الأثاث والحيوانات، و<b>حطّم الأشياء اللامعة ✨ واحدًا تلو الآخر</b> لتجمع نقاط الكومبو، واكتشف <b>كم غرفة تستطيع أن تبلغ</b>!</p>
+  <p>يتدحرج القطّ إلى الأمام من تلقاء نفسه. كلما تقدّمت ازدادت سرعته — وتتسارع الموسيقى أيضًا.</p>
+</section>
+
+<section id="control">
+  <h2><span class="num">2</span>التحكم</h2>
+  <table>
+    <tr><th></th><th>الكمبيوتر</th><th>الهاتف / الجهاز اللوحي</th></tr>
+    <tr><th>التحرك يمينًا / يسارًا</th><td><kbd>←</kbd> <kbd>→</kbd> أو <kbd>A</kbd> <kbd>D</kbd><br>اسحب بالماوس يمينًا أو يسارًا</td><td>اسحب على الشاشة يمينًا أو يسارًا</td></tr>
+    <tr><th>القفز</th><td><kbd>Space</kbd> / <kbd>↑</kbd> / نقرة</td><td>انقر على الشاشة</td></tr>
+    <tr><th>تشغيل / إيقاف الموسيقى</th><td colspan="2">زر 🔊 أعلى اليمين</td></tr>
+  </table>
+  <p>يموء القطّ «مياو!» كلما قفز.</p>
+</section>
+
+<section id="forms">
+  <h2><span class="num">3</span>شكلا القطّ</h2>
+  <img class="shot" src="img/cats.jpg" alt="شكل القطّ (يسارًا) وشكل الكرة الملتفّة (يمينًا)" onerror="this.remove()">
+  <div class="cols">
+    <div class="box">
+      <h3>🟠 الكرة (على الأرض)</h3>
+      <p>في معظم الوقت يلتفّ القطّ ككرة ويتدحرج على الأرض.</p>
+      <p>وحدها الكرة تستطيع العبور من باب القطط.</p>
+    </div>
+    <div class="box">
+      <h3>🐈 القطّ (عند القفز أو فوق الأثاث)</h3>
+      <p>عندما يقفز، يتمدّد ويعود قطًّا من جديد.</p>
+      <p>وإذا هبط على طاولة أو كرسي، يمشي فوقها بخطوات خفيفة.</p>
+    </div>
+  </div>
+</section>
+
+<section id="break">
+  <h2><span class="num">4</span>الأشياء التي يمكنك تحطيمها ✨</h2>
+  <p>كل ما <b>يلمع وحول قاعدته وهج خفيف</b> يمكن تحطيمه — سواء كنت كرة أو قطًّا. <b>20 نقطة لكل قطعة</b>، وتصل إلى 100 مع الكومبو.</p>
+  <img class="shot" src="img/breakable.jpg" alt="غرض لامع يمكن تحطيمه" onerror="this.remove()">
+  <div class="cols">
+    <div class="box ok">
+      <h3 class="ok-t">على الأرض</h3>
+      <ul><li>النباتات المنزلية وأصص الزهور</li><li>المراوح الكهربائية</li><li>المكانس الروبوتية (تتجول يمينًا ويسارًا)</li><li>الغسيل (أكوام وسلال)</li><li>المزهريات على القواعد، وأبراج المكعبات، والفوانيس، وسلال الكرات</li></ul>
+    </div>
+    <div class="box ok">
+      <h3 class="ok-t">على الطاولات والمناضد</h3>
+      <ul><li>المزهريات الكبيرة والصغيرة</li><li>أحواض السمك الذهبي</li><li>الحصّالات</li><li>النباتات الصغيرة في أصص</li><li>الأطباق، وفناجين الشاي، والأباريق، والأكواب، والكؤوس، والزجاجات، والمجسّمات</li></ul>
+    </div>
+  </div>
+  <p class="tip">لتحطيم ما فوق الطاولة، اقفز عليها وامشِ نحوه.</p>
+</section>
+
+<section id="out">
+  <h2><span class="num">5</span>اصطدم بهذه فتخسر</h2>
+  <p>لديك حياة واحدة فقط. إن اصطدمت بأيّ من هذه انتهت اللعبة.</p>
+  <div class="cols">
+    <div class="box ng">
+      <h3 class="ng-t">الأثاث والأشياء الثابتة</h3>
+      <ul>
+        <li>الطاولات، والطاولات المنخفضة، والكوتاتسو، والأرائك، والأسرّة، وطاولات البلياردو وتنس الطاولة، والبيانو</li>
+        <li>الكراسي والمقاعد</li>
+        <li>صناديق الكرتون، وحوامل المظلات، والمكانس الكهربائية، وعربات الخدمة، والصناديق الكبيرة، والصناديق الخشبية</li>
+        <li>المصابيح، والمواقد الفحمية، والحواجز القابلة للطي، والكرات الأرضية، وحوامل النوتات، ومكبّرات الصوت</li>
+      </ul>
+    </div>
+    <div class="box ng">
+      <h3 class="ng-t">الحيوانات والأشياء المتحركة والجدران</h3>
+      <ul>
+        <li>المكنسة الكهربائية المندفعة في الممر</li>
+        <li>القطّ الكبير في غرفة المعيشة اليابانية</li>
+        <li>الكلب الكبير في غرفة الاستقبال</li>
+        <li>الجدار المحيط بكل باب للقطط</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ride">
+  <h2><span class="num">6</span>التسلق فوق الأثاث</h2>
+  <p>الطاولات والأرائك والأسرّة والكراسي وما يشبهها <b>يمكن القفز فوقها</b>. الاصطدام بها من الجانب يعني الخسارة، أما الهبوط فوقها فلا بأس به.</p>
+  <p>إن جاءت قفزتك أقصر قليلًا، فسيتسلّق القطّ ما دام يصل إلى الحافة.</p>
+  <h3>أثاث يسدّ الطريق</h3>
+  <p>بعض الأثاث يمتدّ بعرض الغرفة كلها، فلا يمكنك الالتفاف حوله. <b>اقفز فوقه.</b></p>
+  <ul><li>العتبة المرتفعة عند المدخل</li><li>سرير موضوع بالعرض</li><li>مناضد المطبخ والبار</li><li>رفّ كتب منخفض، وطاولة تنس موضوعة بالعرض، وحوض زرع من الطوب، وجدار من الصناديق الخشبية</li></ul>
+</section>
+
+<section id="door">
+  <h2><span class="num">7</span>أبواب القطط تقودك إلى الغرفة التالية</h2>
+  <img class="shot" src="img/door.jpg" alt="باب القطط بين غرفتين" onerror="this.remove()">
+  <p>بين كل غرفتين جدار، وفي أسفل بابه أو بابه المنزلق أو رفّ الكتب السري <b>باب صغير للقطط</b>.</p>
+  <ul>
+    <li>وجّه نفسك يمينًا أو يسارًا لتصطفّ أمام الباب.</li>
+    <li>اعبره <b>وأنت كرة على الأرض</b>. إن كنت لا تزال في الهواء، فستصطدم بالجدار فوقه!</li>
+    <li>إن أخطأت الباب اصطدمت بالجدار — وتخسر.</li>
+  </ul>
+  <p class="tip">لا توجد أي عوائق قبل باب القطط مباشرةً ولا بعده، وأول ثلاثة أبواب أعرض من غيرها. خذ وقتك في التصويب.</p>
+</section>
+
+<section id="scenes">
+  <h2><span class="num">8</span>ترتيب الغرف</h2>
+  <p class="order">المدخل ← الممر ← غرفة المعيشة اليابانية ← الشرفة ← غرفة التاتامي ← غرفة النوم ← غرفة الأطفال ← المكتبة ← غرفة الهوايات السرية ← المطبخ ← البار المنزلي ← غرفة الكاريوكي ← غرفة البلياردو ← غرفة تنس الطاولة ← غرفة مدفأة الطوب ← غرفة الاستقبال ← غرفة الموسيقى ← الحديقة الداخلية ← العلّية ← غرفة الأحواض المائية</p>
+  <p>بعد غرفة الأحواض المائية (الغرفة 20) تبدأ الجولة الثانية من الممر. في البيت 20 غرفة إجمالًا.</p>
+  <ul class="rooms">
+    <li><b>الشرفة</b>: أبواب زجاجية مطلّة على الحديقة. حطّم أشجار البونساي ولفائف طارد البعوض. احذر رقعة الشوغي.</li>
+    <li><b>غرفة الأطفال</b>: أرضية ملوّنة وأسرّة بطابقين. حطّم أبراج المكعبات. احذر الحصان الهزّاز وصندوق الألعاب.</li>
+    <li><b>المكتبة</b>: رفوف الكتب في كل مكان. رفّ منخفض يسدّ الطريق. احذر أكوام الكتب.</li>
+    <li><b>غرفة الهوايات السرية</b>: تدخلها عبر باب رفّ كتب خفيّ في المكتبة. حطّم المجسّمات. اصعد فوق نموذج سكة القطار.</li>
+    <li><b>البار المنزلي</b>: منضدة البار تسدّ الطريق. حطّم الكؤوس والزجاجات. احذر مقاعد البار.</li>
+    <li><b>غرفة الكاريوكي</b>: كرة مرايا وشاشة كبيرة. حطّم الدفوف والماراكاس. احذر حوامل الميكروفون ومكبّرات الصوت.</li>
+    <li><b>غرفة البلياردو</b>: اصعد على طاولة البلياردو وحطّم الكرات فوقها. احذر حوامل العصي.</li>
+    <li><b>غرفة تنس الطاولة</b>: اصعد على الطاولة (الموضوعة بالعرض تسدّ الطريق). حطّم سلال الكرات.</li>
+    <li><b>غرفة مدفأة الطوب</b>: جدران من الطوب ومدفأة مشتعلة. حطّم الفوانيس والتماثيل الصغيرة. احذر أكوام الحطب والكراسي الهزّازة.</li>
+    <li><b>غرفة الموسيقى</b>: اصعد فوق البيانو الكبير. حطّم أجهزة المترونوم. احذر حوامل النوتات وحقائب التشيلو.</li>
+    <li><b>الحديقة الداخلية</b>: غرفة زجاجية مشمسة. حطّم أصص الزهور ومرشّات الماء. حوض زرع من الطوب يسدّ الطريق.</li>
+    <li><b>العلّية</b>: سقف مائل وعوارض خشبية. حطّم الفوانيس. احذر الصناديق القديمة والصناديق الخشبية والحصان الهزّاز.</li>
+    <li><b>غرفة الأحواض المائية</b> (الغرفة 20): أحواض كبيرة تسبح فيها الأسماك ووهج أزرق. حطّم أحواض السمك الذهبي والأحواض الصغيرة وعلب طعام السمك والمرجان. يمكنك المشي على أغطية الأحواض. احذر أعمدة الفقاعات.</li>
+  </ul>
+  <div class="scenes">
+    <figure><img src="img/scene_genkan.jpg" alt="المدخل" onerror="this.parentNode.remove()"><figcaption>المدخل</figcaption></figure>
+    <figure><img src="img/scene_rouka.jpg" alt="الممر" onerror="this.parentNode.remove()"><figcaption>الممر</figcaption></figure>
+    <figure><img src="img/scene_chanoma.jpg" alt="غرفة المعيشة اليابانية" onerror="this.parentNode.remove()"><figcaption>غرفة المعيشة اليابانية</figcaption></figure>
+    <figure><img src="img/scene_washitsu.jpg" alt="غرفة التاتامي" onerror="this.parentNode.remove()"><figcaption>غرفة التاتامي</figcaption></figure>
+    <figure><img src="img/scene_yoshitsu.jpg" alt="غرفة النوم" onerror="this.parentNode.remove()"><figcaption>غرفة النوم</figcaption></figure>
+    <figure><img src="img/scene_kitchen.jpg" alt="المطبخ" onerror="this.parentNode.remove()"><figcaption>المطبخ</figcaption></figure>
+    <figure><img src="img/scene_oosetsu.jpg" alt="غرفة الاستقبال" onerror="this.parentNode.remove()"><figcaption>غرفة الاستقبال</figcaption></figure>
+  </div>
+</section>
+
+<section id="gimmick">
+  <h2><span class="num">9</span>مفاجآت الغرف</h2>
+  <div class="gimmicks">
+    <div class="box">
+      <img src="img/gm_vacuum.jpg" alt="مكنسة كهربائية تندفع نحوك" onerror="this.remove()">
+      <h3>الممر: المكنسة المندفعة</h3>
+      <p>تندفع نحوك مباشرةً. في الجولة الأولى تأتي في خط مستقيم فقط؛ ومن الجولة الثانية تلاحقك يمينًا ويسارًا أيضًا. تفادَها أو اقفز فوقها.</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_cat.jpg" alt="قطّ مخطّط كبير نائم على وسادة" onerror="this.remove()">
+      <h3>غرفة المعيشة اليابانية: القطّ الكبير النائم</h3>
+      <p>إن مررت بجانبه متدحرجًا ككرة استيقظ نافخًا وقد انتصب فروه، وصار أكبر حجمًا. اقفز فوقه بهدوء ويبقى نائمًا.</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_puddle.jpg" alt="أرضية مبلّلة" onerror="this.remove()">
+      <h3>المطبخ: الأرضية المبلّلة</h3>
+      <p>إن تدحرجت فوق الماء المسكوب انزلقت جانبًا وفقدت السيطرة للحظة. احذر مما ينتظرك بعدها!</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_dog.jpg" alt="كلب كبير نائم على السجادة" onerror="this.remove()">
+      <h3>غرفة الاستقبال: الكلب الكبير النائم</h3>
+      <p>ينام على امتداد أحد جانبي الغرفة. إن اصطدمت به خسرت. وإن قفزت فوقه نبح «هاو!»</p>
+    </div>
+  </div>
+</section>
+
+<section id="score">
+  <h2><span class="num">10</span>النقاط</h2>
+  <p><b>النقاط = المسافة المقطوعة (م) + نقاط الأشياء المحطّمة</b></p>
+  <h3>الكومبو</h3>
+  <p>حطّم الشيء التالي <b>خلال 2.5 ثانية</b> لتحافظ على الكومبو وترفع المضاعِف.</p>
+  <table>
+    <tr><th>الكومبو</th><td>الأول</td><td>الثاني</td><td>الثالث</td><td>الرابع</td><td>الخامس فما فوق</td></tr>
+    <tr><th>النقاط لكل قطعة</th><td>20</td><td>40 (×2)</td><td>60 (×3)</td><td>80 (×4)</td><td>100 (×5)</td></tr>
+  </table>
+  <p>أثناء الكومبو تظهر عبارة «3 كومبو! ×3» وشريط مؤقّت أعلى الشاشة. الانحراف عن طريقك عمدًا لتحطيم الأشياء يرفع نقاطك بسرعة.</p>
+  <h3>إلى أين وصلت</h3>
+  <p>يعرض الرمز 🚪 أعلى اليسار الغرفة التي أنت فيها. وتظهر في شاشة نهاية اللعبة عبارة مثل «الوصول إلى: غرفة التاتامي (الغرفة 5)»، وتُحفظ أبعد غرفة بلغتها كرقم قياسي (وتظهر الجولات اللاحقة بعبارة «الجولة 2»).</p>
+  <p>تُحفظ أفضل نتيجة لك وأبعد غرفة بلغتها في متصفحك.</p>
+  <p>الموسيقى هي «Galop Infernal» لأوفنباخ (رقصة الكان كان) — اللحن الشهير الذي يرافق سباقات الجري في المهرجانات الرياضية المدرسية في اليابان.</p>
+</section>
+
+<p style="text-align:center"><a class="play" href="index.html?lang=ar">العب الآن ▶</a></p>
+</main>
+<footer>Neko Ball</footer>
+</body>
+</html>

@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">猫ボール</string>
-    <string name="title_activity_main">猫ボール</string>
+    <!-- アプリ名。values-ja・values-ko・values-zh-rTW・values-zh-rHK にない言語の端末では英語の名前 -->
+    <string name="app_name">Neko Ball</string>
+    <string name="title_activity_main">Neko Ball</string>
     <string name="package_name">jp.techgym.cat</string>
     <string name="custom_url_scheme">jp.techgym.cat</string>
     <!-- AdMob のアプリ ID（Android アプリ「猫ボール」） -->

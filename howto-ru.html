@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neko Ball — Как играть</title>
+<style>
+  :root {
+    --bg: #f6efe3; --card: #fffaf2; --ink: #3b2a1e; --sub: #7a6553; --accent: #e0812f; --accent-dark: #b5651d;
+    --ok: #2f8a4a; --ng: #c2412d; --line: #ead9c2; --spark: #f5c542;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Yu Gothic", sans-serif; line-height: 1.8; }
+  header { text-align: center; padding: 40px 16px 24px; background: linear-gradient(#3b2a1e, #5a3e2b); color: #fff; }
+  header h1 { margin: 0; font-size: clamp(40px, 10vw, 72px); color: #ffcf6e; text-shadow: 0 4px 0 var(--accent-dark), 0 8px 16px rgba(0,0,0,.4); letter-spacing: .05em; }
+  header p { margin: 8px 0 20px; opacity: .9; }
+  .play { display: inline-block; font-size: 20px; font-weight: bold; padding: 12px 36px; border-radius: 999px; background: #ff9f43; color: #fff; text-decoration: none; box-shadow: 0 5px 0 var(--accent-dark); }
+  .play:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--accent-dark); }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--line); font-size: 14px; position: sticky; top: 0; z-index: 2; }
+  nav a { color: var(--accent-dark); text-decoration: none; }
+  main { max-width: 860px; margin: 0 auto; padding: 8px 16px 60px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin: 22px 0; }
+  h2 { margin: 0 0 10px; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+  h2 .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 17px; }
+  h3 { margin: 18px 0 6px; font-size: 17px; }
+  p { margin: 6px 0; }
+  img.shot { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; margin: 10px 0; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .box { border-radius: 12px; padding: 12px 14px; border: 2px solid var(--line); background: #fff; }
+  .box.ok { border-color: #9fd3ad; background: #f1faf3; }
+  .box.ng { border-color: #efb2a6; background: #fdf2ef; }
+  .box h3 { margin-top: 0; }
+  .ok-t { color: var(--ok); } .ng-t { color: var(--ng); }
+  ul { margin: 6px 0; padding-left: 1.3em; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3e6d3; width: 30%; }
+  kbd { display: inline-block; padding: 0 7px; border: 1px solid #cdb79c; border-bottom-width: 3px; border-radius: 6px; background: #fff; font-family: inherit; font-size: 14px; }
+  .scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .scenes figure { margin: 0; }
+  .scenes img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  .scenes figcaption { font-size: 14px; text-align: center; margin-top: 4px; }
+  .order { font-weight: bold; color: var(--accent-dark); }
+  .rooms { columns: 2 260px; column-gap: 24px; font-size: 14px; }
+  .rooms li { break-inside: avoid; margin-bottom: 4px; }
+  .tip { background: #fff4d6; border-left: 5px solid var(--spark); padding: 8px 12px; border-radius: 8px; margin: 10px 0; }
+  .gimmicks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .gimmicks .box img { width: 100%; border-radius: 8px; display: block; margin-bottom: 8px; }
+  footer { text-align: center; padding: 10px 16px 40px; color: var(--sub); font-size: 13px; }
+  /* ゲームの中で重ねて開いたとき（?embed=1）は、ページ内の「ゲームで遊ぶ」を出さない（上のバーにプレイ・もどるがある） */
+  .embed .play { display: none; }
+  .embed header { padding-top: 20px; }
+  nav .langs { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; font-size: 13px; }
+  /* スマホの細い画面で表がはみ出さないように */
+  @media (max-width: 480px) { th, td { padding: 6px 4px; font-size: 13px; overflow-wrap: anywhere; } }
+</style>
+<script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');</script>
+</head>
+<body>
+<header>
+  <h1>Neko Ball</h1>
+  <p>Как играть</p>
+  <a class="play" href="index.html?lang=ru">Играть ▶</a>
+</header>
+<nav>
+  <a href="#goal">Цель</a><a href="#control">Управление</a><a href="#forms">Две формы</a><a href="#break">Что разбивать</a><a href="#out">Проигрыш</a><a href="#ride">Мебель</a><a href="#door">Дверцы</a><a href="#scenes">Комнаты</a><a href="#gimmick">Сюрпризы</a><a href="#score">Очки</a><!--LANGS--><span class="langs"><a href="howto.html" lang="ja" class="lang">日本語</a><a href="howto-en.html" lang="en" class="lang">English</a><a href="howto-ko.html" lang="ko" class="lang">한국어</a><a href="howto-zh-TW.html" lang="zh-Hant" class="lang">繁體中文</a><a href="howto-es.html" lang="es" class="lang">Español</a><a href="howto-fr.html" lang="fr" class="lang">Français</a><a href="howto-de.html" lang="de" class="lang">Deutsch</a><a href="howto-it.html" lang="it" class="lang">Italiano</a><a href="howto-pt.html" lang="pt" class="lang">Português</a><a href="howto-id.html" lang="id" class="lang">Bahasa Indonesia</a><a href="howto-vi.html" lang="vi" class="lang">Tiếng Việt</a><a href="howto-th.html" lang="th" class="lang">ไทย</a><a href="howto-tr.html" lang="tr" class="lang">Türkçe</a><a href="howto-ar.html" lang="ar" class="lang">العربية</a></span><script>if(document.documentElement.classList.contains('embed'))document.querySelectorAll('nav a.lang').forEach(a=>a.href+='?embed=1')</script><!--/LANGS-->
+</nav>
+<main>
+
+<section id="goal">
+  <h2><span class="num">1</span>Цель</h2>
+  <p>Котик, свернувшийся клубком, катится <b>от входной двери всё дальше и дальше вглубь дома</b>.</p>
+  <p>Уворачивайся от мебели и животных, <b>разбивай сверкающие вещи ✨ подряд</b> ради комбо-очков и узнай, <b>до какой комнаты сможешь добраться</b>!</p>
+  <p>Котик катится вперёд сам. Чем дальше, тем быстрее — и музыка тоже ускоряется.</p>
+</section>
+
+<section id="control">
+  <h2><span class="num">2</span>Управление</h2>
+  <table>
+    <tr><th></th><th>Компьютер</th><th>Телефон / планшет</th></tr>
+    <tr><th>Влево / вправо</th><td><kbd>←</kbd> <kbd>→</kbd> или <kbd>A</kbd> <kbd>D</kbd><br>Тянуть мышью влево или вправо</td><td>Вести пальцем по экрану влево или вправо</td></tr>
+    <tr><th>Прыжок</th><td><kbd>Пробел</kbd> / <kbd>↑</kbd> / клик</td><td>Тап по экрану</td></tr>
+    <tr><th>Музыка вкл / выкл</th><td colspan="2">Кнопка 🔊 в правом верхнем углу</td></tr>
+  </table>
+  <p>Прыгая, котик говорит «мяу!».</p>
+</section>
+
+<section id="forms">
+  <h2><span class="num">3</span>Две формы котика</h2>
+  <img class="shot" src="img/cats.jpg" alt="Котик (слева) и котик, свернувшийся клубком (справа)" onerror="this.remove()">
+  <div class="cols">
+    <div class="box">
+      <h3>🟠 Клубок (на полу)</h3>
+      <p>Почти всё время котик свёрнут клубком и катится по полу.</p>
+      <p>Только клубком можно проскочить в кошачью дверцу.</p>
+    </div>
+    <div class="box">
+      <h3>🐈 Котик (в прыжке или на мебели)</h3>
+      <p>В прыжке котик вытягивается и снова становится котиком.</p>
+      <p>Приземлившись на стол или стул, он бежит по нему трусцой.</p>
+    </div>
+  </div>
+</section>
+
+<section id="break">
+  <h2><span class="num">4</span>Что можно разбивать ✨</h2>
+  <p>Всё, что <b>сверкает и мягко светится снизу</b>, можно разбить — и клубком, и котиком. <b>20 очков за штуку</b>, с комбо — до 100.</p>
+  <img class="shot" src="img/breakable.jpg" alt="Сверкающий предмет, который можно разбить" onerror="this.remove()">
+  <div class="cols">
+    <div class="box ok">
+      <h3 class="ok-t">На полу</h3>
+      <ul><li>Растения в горшках и цветочные горшки</li><li>Вентиляторы</li><li>Роботы-пылесосы (ездят влево-вправо)</li><li>Бельё (кучи и корзины)</li><li>Вазы на подставках, башни из кубиков, фонари, корзины с мячами</li></ul>
+    </div>
+    <div class="box ok">
+      <h3 class="ok-t">На столах и стойках</h3>
+      <ul><li>Вазы и вазочки</li><li>Аквариумы с золотыми рыбками</li><li>Копилки</li><li>Маленькие растения в горшках</li><li>Тарелки, чашки, чайники, кружки, бокалы, бутылки, фигурки</li></ul>
+    </div>
+  </div>
+  <p class="tip">Чтобы разбить вещи на столе, запрыгни на стол и врежься в них.</p>
+</section>
+
+<section id="out">
+  <h2><span class="num">5</span>Заденешь — проиграешь</h2>
+  <p>Жизнь всего одна. Врежешься во что-то из этого — игра окончена.</p>
+  <div class="cols">
+    <div class="box ng">
+      <h3 class="ng-t">Мебель и неподвижные предметы</h3>
+      <ul>
+        <li>Столы, низкие столики, котацу, диваны, кровати, бильярдные и теннисные столы, пианино</li>
+        <li>Стулья и табуреты</li>
+        <li>Картонные коробки, подставки для зонтов, пылесосы, тележки, сундуки, ящики</li>
+        <li>Лампы, жаровни, ширмы, глобусы, пюпитры, колонки</li>
+      </ul>
+    </div>
+    <div class="box ng">
+      <h3 class="ng-t">Животные, движущиеся предметы и стены</h3>
+      <ul>
+        <li>Пылесос, мчащийся по коридору</li>
+        <li>Большой кот в японской гостиной</li>
+        <li>Большой пёс в парадной гостиной</li>
+        <li>Стена вокруг каждой кошачьей дверцы</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ride">
+  <h2><span class="num">6</span>Прыжки на мебель</h2>
+  <p>На столы, диваны, кровати, стулья и похожую мебель <b>можно запрыгивать</b>. Удар сбоку — проигрыш, а вот приземлиться сверху можно.</p>
+  <p>Если прыжок чуть-чуть не дотянул, котик всё равно подтянется, если достанет до края.</p>
+  <h3>Мебель поперёк пути</h3>
+  <p>Некоторая мебель стоит через всю комнату, и обойти её нельзя. <b>Перепрыгивай.</b></p>
+  <ul><li>Ступенька в прихожей</li><li>Кровать, стоящая поперёк</li><li>Кухонная и барная стойки</li><li>Низкий книжный шкаф, теннисный стол поперёк, кирпичная клумба, стена из ящиков</li></ul>
+</section>
+
+<section id="door">
+  <h2><span class="num">7</span>Кошачьи дверцы ведут в следующую комнату</h2>
+  <img class="shot" src="img/door.jpg" alt="Кошачья дверца между двумя комнатами" onerror="this.remove()">
+  <p>Между комнатами стоит стена, а внизу двери, раздвижной перегородки или потайного книжного шкафа есть <b>кошачья дверца</b>.</p>
+  <ul>
+    <li>Сам поворачивай влево или вправо, чтобы попасть точно в дверцу.</li>
+    <li>Прокатывайся <b>клубком, по полу</b>. Если ты ещё в воздухе — бум об стену над дверцей!</li>
+    <li>Промахнёшься мимо дверцы — врежешься в стену, и игра окончена.</li>
+  </ul>
+  <p class="tip">Прямо перед дверцей и сразу за ней препятствий нет, а первые три дверцы шире. Не торопись и прицелься.</p>
+</section>
+
+<section id="scenes">
+  <h2><span class="num">8</span>Порядок комнат</h2>
+  <p class="order">Прихожая → Коридор → Японская гостиная → Веранда → Комната с татами → Спальня → Детская → Кабинет → Тайная комната хобби → Кухня → Домашний бар → Караоке → Бильярдная → Зал пинг-понга → Комната с камином → Парадная гостиная → Музыкальная комната → Зимний сад → Чердак → Аквариумная</p>
+  <p>После Аквариумной (комната 20) начинается второй круг — с коридора. Всего 20 комнат.</p>
+  <ul class="rooms">
+    <li><b>Веранда</b>: стеклянные двери в сад. Разбивай бонсай и спирали от комаров. Осторожно: доска для сёги.</li>
+    <li><b>Детская</b>: яркий пол и двухъярусные кровати. Разбивай башни из кубиков. Осторожно: лошадка-качалка и ящик с игрушками.</li>
+    <li><b>Кабинет</b>: всюду книжные шкафы. Низкий шкаф перегораживает путь. Осторожно: стопки книг.</li>
+    <li><b>Тайная комната хобби</b>: вход через потайной книжный шкаф в кабинете. Разбивай фигурки. Запрыгивай на игрушечную железную дорогу.</li>
+    <li><b>Домашний бар</b>: барная стойка перегораживает путь. Разбивай бокалы и бутылки. Осторожно: барные стулья.</li>
+    <li><b>Караоке</b>: зеркальный шар и большой экран. Разбивай бубны и маракасы. Осторожно: микрофонные стойки и колонки.</li>
+    <li><b>Бильярдная</b>: запрыгни на бильярдный стол и разбей шары на нём. Осторожно: подставки для киев.</li>
+    <li><b>Зал пинг-понга</b>: запрыгивай на стол (поперечный перегораживает путь). Разбивай корзины с мячами.</li>
+    <li><b>Комната с камином</b>: кирпичные стены и жаркий огонь. Разбивай фонари и статуэтки. Осторожно: поленницы и кресла-качалки.</li>
+    <li><b>Музыкальная комната</b>: запрыгни на рояль. Разбивай метрономы. Осторожно: пюпитры и футляры от виолончелей.</li>
+    <li><b>Зимний сад</b>: стеклянная оранжерея. Разбивай цветочные горшки и лейки. Кирпичная клумба перегораживает путь.</li>
+    <li><b>Чердак</b>: скошенная крыша и балки. Разбивай фонари. Осторожно: старые сундуки, ящики и лошадка-качалка.</li>
+    <li><b>Аквариумная</b> (комната 20): большие аквариумы с плавающими рыбами и голубое сияние. Разбивай аквариумы с золотыми рыбками, маленькие аквариумы, корм для рыб и кораллы. По крышкам аквариумов можно ходить. Осторожно: столбы пузырей.</li>
+  </ul>
+  <div class="scenes">
+    <figure><img src="img/scene_genkan.jpg" alt="Прихожая" onerror="this.parentNode.remove()"><figcaption>Прихожая</figcaption></figure>
+    <figure><img src="img/scene_rouka.jpg" alt="Коридор" onerror="this.parentNode.remove()"><figcaption>Коридор</figcaption></figure>
+    <figure><img src="img/scene_chanoma.jpg" alt="Японская гостиная" onerror="this.parentNode.remove()"><figcaption>Японская гостиная</figcaption></figure>
+    <figure><img src="img/scene_washitsu.jpg" alt="Комната с татами" onerror="this.parentNode.remove()"><figcaption>Комната с татами</figcaption></figure>
+    <figure><img src="img/scene_yoshitsu.jpg" alt="Спальня" onerror="this.parentNode.remove()"><figcaption>Спальня</figcaption></figure>
+    <figure><img src="img/scene_kitchen.jpg" alt="Кухня" onerror="this.parentNode.remove()"><figcaption>Кухня</figcaption></figure>
+    <figure><img src="img/scene_oosetsu.jpg" alt="Парадная гостиная" onerror="this.parentNode.remove()"><figcaption>Парадная гостиная</figcaption></figure>
+  </div>
+</section>
+
+<section id="gimmick">
+  <h2><span class="num">9</span>Сюрпризы в комнатах</h2>
+  <div class="gimmicks">
+    <div class="box">
+      <img src="img/gm_vacuum.jpg" alt="Пылесос, мчащийся навстречу" onerror="this.remove()">
+      <h3>Коридор: несущийся пылесос</h3>
+      <p>Он едет прямо на тебя. На первом круге — только по прямой, а со второго ещё и поворачивает за тобой влево-вправо. Увернись или перепрыгни.</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_cat.jpg" alt="Большой полосатый кот спит на подушке" onerror="this.remove()">
+      <h3>Японская гостиная: спящий большой кот</h3>
+      <p>Прокатишься мимо клубком — он проснётся, зашипит, распушит шерсть и станет ещё больше. Тихо перепрыгнешь — продолжит спать.</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_puddle.jpg" alt="Мокрый пол" onerror="this.remove()">
+      <h3>Кухня: мокрый пол</h3>
+      <p>Если прокатиться по разлитой воде, тебя на миг занесёт вбок, и управлять не получится. Смотри, что ждёт впереди!</p>
+    </div>
+    <div class="box">
+      <img src="img/gm_dog.jpg" alt="Большой пёс спит на ковре" onerror="this.remove()">
+      <h3>Парадная гостиная: спящий большой пёс</h3>
+      <p>Он спит вдоль одной из стен. Врежешься в него — проиграешь. Перепрыгнешь — он гавкнет «Гав!»</p>
+    </div>
+  </div>
+</section>
+
+<section id="score">
+  <h2><span class="num">10</span>Очки</h2>
+  <p><b>Очки = пройденное расстояние (м) + очки за разбитые вещи</b></p>
+  <h3>Комбо</h3>
+  <p>Разбей следующую вещь <b>в течение 2,5 секунды</b>, чтобы продолжить комбо и повысить множитель.</p>
+  <table>
+    <tr><th>Комбо</th><td>1-я</td><td>2-я</td><td>3-я</td><td>4-я</td><td>5-я и далее</td></tr>
+    <tr><th>Очков за штуку</th><td>20</td><td>40 (×2)</td><td>60 (×3)</td><td>80 (×4)</td><td>100 (×5)</td></tr>
+  </table>
+  <p>Во время комбо вверху экрана появляются «3 КОМБО! ×3» и полоска таймера. Сворачивать с пути ради разбивания очень выгодно.</p>
+  <h3>Как далеко ты докатился</h3>
+  <p>Значок 🚪 в левом верхнем углу показывает, в какой ты комнате. На экране конца игры будет написано, например, «Достигнуто: Комната с татами (комната 5)», а самая дальняя комната сохраняется как рекорд (на следующих кругах — с пометкой «круг 2»).</p>
+  <p>Лучший результат и самая дальняя комната сохраняются в браузере.</p>
+  <p>Музыка — «Адский галоп» Оффенбаха (тот самый канкан). В Японии под неё традиционно бегают наперегонки на школьных спортивных праздниках.</p>
+</section>
+
+<p style="text-align:center"><a class="play" href="index.html?lang=ru">Играть ▶</a></p>
+</main>
+<footer>Neko Ball</footer>
+</body>
+</html>

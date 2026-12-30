@@ -50,6 +50,9 @@
   /* ゲームの中で重ねて開いたとき（?embed=1）は、ページ内の「ゲームで遊ぶ」を出さない（上のバーにプレイ・もどるがある） */
   .embed .play { display: none; }
   .embed header { padding-top: 20px; }
+  nav .langs { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; font-size: 13px; }
+  /* スマホの細い画面で表がはみ出さないように */
+  @media (max-width: 480px) { th, td { padding: 6px 4px; font-size: 13px; overflow-wrap: anywhere; } }
 </style>
 <script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');</script>
 </head>
@@ -60,7 +63,7 @@
   <a class="play" href="index.html?lang=en">Play the game ▶</a>
 </header>
 <nav>
-  <a href="#goal">Goal</a><a href="#control">Controls</a><a href="#forms">Two forms</a><a href="#break">Smashable</a><a href="#out">You're out</a><a href="#ride">Climbing</a><a href="#door">Cat flaps</a><a href="#scenes">Rooms</a><a href="#gimmick">Surprises</a><a href="#score">Score</a><a href="howto.html" lang="ja" onclick="if(document.documentElement.classList.contains('embed'))this.href='howto.html?embed=1'">日本語</a>
+  <a href="#goal">Goal</a><a href="#control">Controls</a><a href="#forms">Two forms</a><a href="#break">Smashable</a><a href="#out">You're out</a><a href="#ride">Climbing</a><a href="#door">Cat flaps</a><a href="#scenes">Rooms</a><a href="#gimmick">Surprises</a><a href="#score">Score</a><!--LANGS--><span class="langs"><a href="howto.html" lang="ja" class="lang">日本語</a><a href="howto-ko.html" lang="ko" class="lang">한국어</a><a href="howto-zh-TW.html" lang="zh-Hant" class="lang">繁體中文</a><a href="howto-es.html" lang="es" class="lang">Español</a><a href="howto-fr.html" lang="fr" class="lang">Français</a><a href="howto-de.html" lang="de" class="lang">Deutsch</a><a href="howto-it.html" lang="it" class="lang">Italiano</a><a href="howto-pt.html" lang="pt" class="lang">Português</a><a href="howto-id.html" lang="id" class="lang">Bahasa Indonesia</a><a href="howto-vi.html" lang="vi" class="lang">Tiếng Việt</a><a href="howto-th.html" lang="th" class="lang">ไทย</a><a href="howto-tr.html" lang="tr" class="lang">Türkçe</a><a href="howto-ru.html" lang="ru" class="lang">Русский</a><a href="howto-ar.html" lang="ar" class="lang">العربية</a></span><script>if(document.documentElement.classList.contains('embed'))document.querySelectorAll('nav a.lang').forEach(a=>a.href+='?embed=1')</script><!--/LANGS-->
 </nav>
 <main>
 
